@@ -159,6 +159,12 @@ th.sc-type{left:auto}
 .col-list label{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;cursor:pointer;white-space:nowrap}
 .col-list label:hover{background:#EAF3FE}
 .lb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+/* ----- menus the open tab uses (blue) and doesn't use (gray) ----- */
+.controls .ctrl-group.used .ctrl-label,#map .ctrl-label{color:#17629e}
+.controls .ctrl-group.used select,.controls .ctrl-group.used input,#map select{border-color:#8db8dc;background:#f4f9fe}
+.controls .ctrl-group.unused{cursor:not-allowed}
+.controls .ctrl-group.unused .ctrl-label{color:#b3b0a8}
+.controls .ctrl-group.unused select,.controls .ctrl-group.unused input{background:#eceae5;color:#aaa79f;border-color:#dedbd3;cursor:not-allowed;opacity:1;-webkit-text-fill-color:#aaa79f}
 /* ----- map ----- */
 #schoolMap{height:min(70vh,620px);min-height:380px;border:1px solid #e0ddd5;border-radius:10px;background:#eceae4;position:relative;z-index:0;isolation:isolate;font-family:'Inter',sans-serif}
 #schoolMap .leaflet-tile-pane{filter:saturate(.55) brightness(1.04)}
@@ -226,19 +232,19 @@ th.sc-type{left:auto}
     </select>
   </div>
   <div class="ctrl-group">
-    <div class="ctrl-label tt">Rank by<span class="tt-box">The subject used to order and rank schools in Test scores, Growth, Score vs. FRPL, K-12 Pathways and the Leaderboard. You can still click any column header to sort by it.</span></div>
-    <select id="rankBy" style="min-width:90px">
-      <option value="ela">ELA</option>
-      <option value="math">Math</option>
-    </select>
-  </div>
-  <div class="ctrl-group">
     <div class="ctrl-label">Highlight school</div>
     <input type="text" id="searchBox" style="min-width:210px" placeholder="Type school name to highlight…">
   </div>
   <div class="ctrl-group">
     <div class="ctrl-label tt">Data year<span class="tt-box">Show the average of the latest three school years (default, smooths out one-year swings), or a single year back to 2014-15.</span></div>
     <select id="yearSel">
+    </select>
+  </div>
+  <div class="ctrl-group" id="rankGroup">
+    <div class="ctrl-label tt">Rank by<span class="tt-box">The subject used to order and rank schools on this tab. You can still click any column header to sort by it.</span></div>
+    <select id="rankBy" style="min-width:90px">
+      <option value="ela">ELA</option>
+      <option value="math">Math</option>
     </select>
   </div>
 </div>
@@ -497,14 +503,7 @@ th.sc-type{left:auto}
 <div id="map" class="panel">
   <div style="display:flex;gap:12px;margin-bottom:12px;align-items:flex-end;flex-wrap:wrap">
     <div class="ctrl-group">
-      <div class="ctrl-label">Show schools in</div>
-      <select id="mapScope">
-        <option value="one">Selected district</option>
-        <option value="all">All districts</option>
-      </select>
-    </div>
-    <div class="ctrl-group">
-      <div class="ctrl-label">Color by</div>
+      <div class="ctrl-label">Color dots by</div>
       <select id="mapMetric">
         <option value="ela_prof">ELA proficiency</option>
         <option value="math_prof">Math proficiency</option>
@@ -522,7 +521,7 @@ th.sc-type{left:auto}
   <div class="map-legend" id="mapLegend"></div>
   <div id="schoolMap"><div class="map-msg" id="mapMsg">Loading map&hellip;</div></div>
   <div class="map-count" id="mapCount"></div>
-  <div class="info-note" style="margin-top:10px">Use the <strong>District</strong> and <strong>School type</strong> menus at the top to filter. Click a dot for details and directions. Schools that share a building are drawn side by side. <em>Locations come from OSPI. Schools sometimes move, for example during construction, so check with the school before you visit. The map does not show attendance boundaries.</em></div>
+  <div class="info-note" style="margin-top:10px">The blue menus at the top control the map. Gray ones don't apply here. Click a dot for details and directions. Schools that share a building are drawn side by side. <em>Locations come from OSPI. Schools sometimes move, for example during construction, so check with the school before you visit. The map does not show attendance boundaries.</em></div>
 </div>
 
 </div><!-- /main -->
@@ -943,6 +942,7 @@ function mapPopup(r){
     '<a class="mp-link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+lat+','+lon+'">Directions ↗</a>';
 }
 
+let searchPool=null; // schools the search box offers on the map
 let MAP=null,mapLayer=null,mapDots=[],mapView='',mapFocus=null,mapRun=0;
 function createMap(){
   document.getElementById('mapMsg').remove();
@@ -972,9 +972,10 @@ function placeDots(){
 }
 function mapNote(text){const el=document.getElementById('mapMsg');if(el)el.textContent=text;else document.getElementById('mapCount').textContent=text}
 async function renderMap(){
-  const run=++mapRun,year=currentYear,all=document.getElementById('mapScope').value==='all';
-  const metric=document.getElementById('mapMetric').value,slug=document.getElementById('districtSel').value;
-  document.getElementById('mapLegend').innerHTML=mapLegend(metric);
+  const run=++mapRun,year=currentYear,slug=currentSlug,all=mapAll;
+  const metric=document.getElementById('mapMetric').value;
+  const mapSel=document.getElementById('mapMetric');
+  document.getElementById('mapLegend').innerHTML='<strong>Dot color: '+mapSel.options[mapSel.selectedIndex].text+'</strong>'+mapLegend(metric);
   let schools;
   try{
     [,schools]=await Promise.all([loadLeaflet(),all?loadAllSchools(year):DATA]);
@@ -984,6 +985,7 @@ async function renderMap(){
     return;
   }
   if(run!==mapRun||activePanel!=='map')return; // something else was picked while loading
+  searchPool=schools;
   if(!MAP)createMap();
   MAP.invalidateSize();
   const district=INDEX.districts.find(d=>d.slug===slug).district;
@@ -1019,7 +1021,7 @@ document.addEventListener('click',e=>{
   const pin=e.target.closest('.pin');
   if(!pin)return;
   mapFocus=+pin.dataset.code;
-  document.getElementById('mapScope').value='one';
+  mapAll=false;
   document.querySelector('.tab[data-panel="map"]').click();
   document.querySelector('.tabs').scrollIntoView({block:'start'});
 });
@@ -1032,27 +1034,54 @@ document.querySelectorAll('.tab').forEach(t=>{
     document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
     t.classList.add('active');activePanel=t.dataset.panel;sortCol=null;sortDir=1;
     document.getElementById(activePanel).classList.add('active');
+    showTabControls();
     RENDERS[activePanel]();
     if(window.refreshTableScrollUI)window.refreshTableScrollUI();
   });
 });
 document.getElementById('typeFilter').addEventListener('change',e=>{currentType=e.target.value;RENDERS[activePanel]()});
 document.getElementById('searchBox').addEventListener('input',e=>{highlightTerm=e.target.value;RENDERS[activePanel]()});
+// Each tab has one menu that picks its metric: "Rank by" on Test scores and Growth,
+// and the tab's own menu elsewhere. A tab's menu starts on the "Rank by" subject and
+// stops following it once the visitor picks something there.
+const FOLLOWS={scatterMetric:v=>v+'_prof',chainMetric:v=>v,lbMetric:v=>v+'_prof',mapMetric:v=>v+'_prof'};
+const pickedByHand=new Set();
+Object.keys(FOLLOWS).forEach(id=>document.getElementById(id).addEventListener('change',()=>pickedByHand.add(id)));
 document.getElementById('rankBy').addEventListener('change',()=>{
-  const subj=rankSubject();
-  document.getElementById('scatterMetric').value=subj+'_prof';
-  document.getElementById('chainMetric').value=subj;
-  const lb=document.getElementById('lbMetric');
-  lb.value=lb.value.replace(/^(ela|math|sci)_/,subj+'_');
-  const mm=document.getElementById('mapMetric');
-  mm.value=mm.value.replace(/^(ela|math|sci)_/,subj+'_');
+  Object.entries(FOLLOWS).forEach(([id,value])=>{if(!pickedByHand.has(id))document.getElementById(id).value=value(rankSubject())});
   sortCol=null;
   RENDERS[activePanel]();
 });
+// The menus in the top row that change something on each tab. The rest are grayed out.
+const TAB_MENUS={
+  scores:['districtSel','typeFilter','searchBox','yearSel','rankBy'],
+  growth:['districtSel','typeFilter','searchBox','yearSel','rankBy'],
+  milestones:['districtSel','typeFilter','searchBox','yearSel'],
+  discipline:['districtSel','typeFilter','searchBox','yearSel'],
+  demographics:['districtSel','typeFilter','searchBox','yearSel'],
+  scatter:['districtSel','typeFilter','searchBox','yearSel'],
+  pathways:['districtSel','searchBox','yearSel'],
+  leaderboard:['yearSel'],
+  map:['districtSel','typeFilter','searchBox','yearSel'],
+};
+let mapAll=false; // the map was last showing every district
+function showTabControls(){
+  TAB_MENUS.scores.forEach(id=>{
+    const el=document.getElementById(id),used=TAB_MENUS[activePanel].includes(id),group=el.closest('.controls > .ctrl-group');
+    el.disabled=!used;
+    group.classList.toggle('used',used);
+    group.classList.toggle('unused',!used);
+    group.title=used?'':'Not used on this tab';
+  });
+  // "All districts" is offered only on the map; every other tab shows one district.
+  const sel=document.getElementById('districtSel'),every=sel.querySelector('option[value="all"]');
+  if(activePanel==='map'&&!every)sel.insertAdjacentHTML('afterbegin','<option value="all">All '+INDEX.districts.length+' districts</option>');
+  if(activePanel==='map')sel.value=mapAll?'all':currentSlug;
+  else if(every){every.remove();sel.value=currentSlug}
+}
 document.getElementById('scatterMetric').addEventListener('change',renderScatter);
 document.getElementById('chainMetric').addEventListener('change',renderPathways);
 document.getElementById('lbMetric').addEventListener('change',renderLeaderboard);
-document.getElementById('mapScope').addEventListener('change',renderMap);
 document.getElementById('mapMetric').addEventListener('change',renderMap);
 document.getElementById('lbType').addEventListener('change',renderLeaderboard);
 document.getElementById('hsFilter').addEventListener('change',renderPathways);
@@ -1095,12 +1124,12 @@ function renderYearNote(){
   notes.push('Scores are the share of <em>tested</em> students; ⚠ marks tests that fewer than 80% of expected students took.');
   document.getElementById('yearNote').innerHTML=notes.join(' ');
 }
-let loadId=0;
+let loadId=0,currentSlug='';
 async function loadData(){
-  const id=++loadId,slug=document.getElementById('districtSel').value,year=document.getElementById('yearSel').value;
+  const id=++loadId,picked=document.getElementById('districtSel').value,slug=picked==='all'?currentSlug:picked,year=document.getElementById('yearSel').value;
   const payload=await fetchJson('data/'+year+'/'+slug+'.json');
   if(id!==loadId)return; // a newer selection is loading
-  currentYear=year;DATA=payload.schools;CHAINS=payload.feeder_chains;
+  currentYear=year;currentSlug=slug;if(picked!=='all'&&!mapAll)document.getElementById('districtSel').value=slug;DATA=payload.schools;CHAINS=payload.feeder_chains;
   document.getElementById('footerYear').textContent=yearLabel();
   document.getElementById('subbar').textContent=
     INDEX.districts.length+' Washington school districts · '+INDEX.districts.reduce((s,d)=>s+d.school_counts[year],0)+' schools · '+yearLabel()+' · Data: OSPI Washington State Report Card (data.wa.gov)';
@@ -1140,9 +1169,10 @@ async function init(){
       INDEX.years.map(y=>'<option value="'+y.id+'">'+y.id+'</option>').join('');
     // Browsers may restore old form values on reload; always start from the average.
     yearSel.value=INDEX.average.id;
-    sel.addEventListener('change',onSelect);
+    sel.addEventListener('change',()=>{mapAll=sel.value==='all';onSelect()});
     yearSel.addEventListener('change',onSelect);
     await loadData();
+    showTabControls();
     document.getElementById('loading').style.display='none';
     document.getElementById('app').style.display='';
     document.getElementById('footer').style.display='';
@@ -1210,7 +1240,7 @@ function initAutocomplete(){
   function showList(val){
     if(!val||val.length<1){list.style.display='none';return}
     const lower=val.toLowerCase();
-    const matches=DATA.filter(s=>s.name.toLowerCase().includes(lower)).slice(0,9);
+    const matches=(activePanel==='map'&&searchPool||DATA).filter(s=>s.name.toLowerCase().includes(lower)).slice(0,9);
     if(!matches.length){list.style.display='none';return}
     activeIdx=-1;
     list.innerHTML=matches.map((s,i)=>{
