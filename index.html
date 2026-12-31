@@ -159,6 +159,24 @@ th.sc-type{left:auto}
 .col-list label{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;cursor:pointer;white-space:nowrap}
 .col-list label:hover{background:#EAF3FE}
 .lb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+/* ----- map ----- */
+#schoolMap{height:min(70vh,620px);min-height:380px;border:1px solid #e0ddd5;border-radius:10px;background:#eceae4;position:relative;z-index:0;isolation:isolate;font-family:'Inter',sans-serif}
+#schoolMap .leaflet-tile-pane{filter:saturate(.55) brightness(1.04)}
+#schoolMap .leaflet-interactive:focus{outline:none}
+.map-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:#5b5a55;margin:0 0 10px}
+.map-legend span{display:inline-flex;align-items:center;gap:5px}
+.map-legend i{width:12px;height:12px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1px rgba(0,0,0,.18)}
+.map-count{font-size:12px;color:#6b6b67;margin-top:8px}
+.map-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#6b6b67;font-size:13px}
+#schoolMap .leaflet-popup-content{margin:12px 14px;font-size:12px;line-height:1.5;min-width:200px}
+.mp-name{font-size:14px;font-weight:600;color:#0f3f66;margin:0 14px 4px 0}
+.mp-sub{color:#6b6b67;margin-top:5px}
+.mp-grid{display:grid;grid-template-columns:1fr auto;gap:2px 14px;margin:8px 0;padding:7px 0;border-top:1px solid #eee;border-bottom:1px solid #eee}
+.mp-grid b{text-align:right;font-weight:600}
+#schoolMap .mp-link{color:#17629e;font-weight:600;text-decoration:none}
+.pin{border:none;background:none;padding:0;margin:0 6px 0 0;cursor:pointer;color:#9bb4c9;vertical-align:-2px;line-height:0}
+.pin svg{width:13px;height:13px;fill:currentColor}
+.pin:hover,.pin:focus-visible{color:#D85A30}
 </style>
 <style id="hiddenCols"></style>
 </head>
@@ -270,6 +288,7 @@ th.sc-type{left:auto}
   <button class="tab tt" data-panel="scatter">🔍 Score vs. FRPL<span class="tt-box">A scatter plot comparing each school's proficiency to its low-income (FRPL) rate. Reveals which schools over- or under-perform their demographics.<span class="tt-src">Source: OSPI assessment &amp; enrollment files.</span></span></button>
   <button class="tab tt" data-panel="pathways">🏫 K-12 Pathways<span class="tab-badge">NEW</span><span class="tt-box">Follow a complete K-12 journey (elementary to middle to high school) based on official district feeder patterns, with scores and milestones at every step.<span class="tt-src">Source: district feeder pattern documents + all metrics above.</span></span></button>
   <button class="tab tt" data-panel="leaderboard">🏆 Leaderboard<span class="tab-badge gold">NEW</span><span class="tt-box">See how schools stack up across all the districts covered here, not just their own. Pick a metric and see who's #1.<span class="tt-src">Schools under 100 students, and institutional/special-ed/reengagement programs, are excluded for fair comparison. Choice and magnet programs (marked with a badge) are included.</span></span></button>
+  <button class="tab tt" data-panel="map">🗺️ Map<span class="tab-badge">NEW</span><span class="tt-box">See where the schools are, colored by the score you choose.<span class="tt-src">Source: OSPI school locations (geo.wa.gov).</span></span></button>
 </div>
 
 <div id="scores" class="panel active">
@@ -475,6 +494,37 @@ th.sc-type{left:auto}
   </div>
 </div>
 
+<div id="map" class="panel">
+  <div style="display:flex;gap:12px;margin-bottom:12px;align-items:flex-end;flex-wrap:wrap">
+    <div class="ctrl-group">
+      <div class="ctrl-label">Show schools in</div>
+      <select id="mapScope">
+        <option value="one">Selected district</option>
+        <option value="all">All districts</option>
+      </select>
+    </div>
+    <div class="ctrl-group">
+      <div class="ctrl-label">Color by</div>
+      <select id="mapMetric">
+        <option value="ela_prof">ELA proficiency</option>
+        <option value="math_prof">Math proficiency</option>
+        <option value="sci_prof">Science proficiency</option>
+        <option value="ela_sgp">ELA growth</option>
+        <option value="math_sgp">Math growth</option>
+        <option value="attendance_pct">Attendance</option>
+        <option value="grad_4yr">4-year graduation</option>
+        <option value="kg_ready_pct">Kindergarten readiness</option>
+        <option value="disc_rate">Discipline rate (lower is better)</option>
+        <option value="type">School type</option>
+      </select>
+    </div>
+  </div>
+  <div class="map-legend" id="mapLegend"></div>
+  <div id="schoolMap"><div class="map-msg" id="mapMsg">Loading map&hellip;</div></div>
+  <div class="map-count" id="mapCount"></div>
+  <div class="info-note" style="margin-top:10px">Use the <strong>District</strong> and <strong>School type</strong> menus at the top to filter. Click a dot for details and directions. Schools that share a building are drawn side by side. <em>Locations come from OSPI. Schools sometimes move, for example during construction, so check with the school before you visit. The map does not show attendance boundaries.</em></div>
+</div>
+
 </div><!-- /main -->
 
 <div class="footer" id="footer" style="display:none">
@@ -608,7 +658,7 @@ function renderScores(){
     card('Avg Math proficiency',am!=null?(am*100).toFixed(1)+'%':'-',filtered().filter(r=>r.math_prof!=null).length+' with scores')+
     card('Top '+label+' school',top?(top[key]*100).toFixed(0)+'%':'-',top?shortName(top.name):'')+
     card('Lowest '+label+' school',bot?(bot[key]*100).toFixed(0)+'%':'-',bot?shortName(bot.name):'');
-  document.getElementById('scoreBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+bar(r,'ela_prof','#378ADD')+'</td><td>'+bar(r,'math_prof','#1D9E75')+'</td><td>'+bar(r,'sci_prof','#D85A30')+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(r)+'</tr>').join(''),'scoreTable');
+  document.getElementById('scoreBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+mapPin(r)+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+bar(r,'ela_prof','#378ADD')+'</td><td>'+bar(r,'math_prof','#1D9E75')+'</td><td>'+bar(r,'sci_prof','#D85A30')+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(r)+'</tr>').join(''),'scoreTable');
 }
 function renderGrowth(){
   let d=filtered().filter(r=>r.ela_sgp!=null||r.math_sgp!=null);
@@ -623,11 +673,11 @@ function renderGrowth(){
     card('Avg Math SGP',aM!=null?aM.toFixed(1):'-','50 = typical')+
     card('Top '+label+' growth',top?top[key]:'-',top?shortName(top.name):'')+
     card('High growth, lower prof',stars.length,'SGP≥60, '+label+' prof <75%');
-  document.getElementById('growthBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+sgpBar(r,'ela_sgp')+'</td><td>'+sgpBar(r,'math_sgp')+'</td><td>'+bar(r,'ela_prof','#378ADD')+'</td><td>'+bar(r,'math_prof','#1D9E75')+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(r)+'</tr>').join(''),'growthTable');
+  document.getElementById('growthBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+mapPin(r)+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+sgpBar(r,'ela_sgp')+'</td><td>'+sgpBar(r,'math_sgp')+'</td><td>'+bar(r,'ela_prof','#378ADD')+'</td><td>'+bar(r,'math_prof','#1D9E75')+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(r)+'</tr>').join(''),'growthTable');
 }
 function renderMilestones(){
   let d=sortTable('mileTable',filtered(),'name',1);
-  document.getElementById('mileBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+bar(r,'kg_ready_pct','#7C5CD6')+'</td><td>'+bar(r,'attendance_pct','#17629e')+'</td><td>'+bar(r,'ninth_on_track_pct','#1D9E75')+'</td><td>'+bar(r,'dual_credit_pct','#D85A30')+'</td><td>'+bar(r,'grad_4yr','#0f6e56')+'</td><td>'+pct(r.frpl_pct)+'</td>'+rankCell(r)+'</tr>').join(''),'mileTable');
+  document.getElementById('mileBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+mapPin(r)+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+bar(r,'kg_ready_pct','#7C5CD6')+'</td><td>'+bar(r,'attendance_pct','#17629e')+'</td><td>'+bar(r,'ninth_on_track_pct','#1D9E75')+'</td><td>'+bar(r,'dual_credit_pct','#D85A30')+'</td><td>'+bar(r,'grad_4yr','#0f6e56')+'</td><td>'+pct(r.frpl_pct)+'</td>'+rankCell(r)+'</tr>').join(''),'mileTable');
 }
 function renderDiscipline(){
   let d=filtered().filter(r=>r.disc_rate!=null);
@@ -640,11 +690,11 @@ function renderDiscipline(){
     card('Highest rate',top?(top.disc_rate*100).toFixed(2)+'%':'-',top?shortName(top.name):'')+
     card('Under 1%',withD.filter(r=>r.disc_rate<0.01).length,'schools')+
     card('Over 2%',withD.filter(r=>r.disc_rate>=0.02).length,'schools');
-  document.getElementById('discBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+discBar(r)+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+bar(r,'ela_prof','#378ADD')+'</td>'+rankCell(r)+'</tr>').join(''),'discTable');
+  document.getElementById('discBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+mapPin(r)+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+discBar(r)+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+bar(r,'ela_prof','#378ADD')+'</td>'+rankCell(r)+'</tr>').join(''),'discTable');
 }
 function renderDemographics(){
   let d=sortTable('demTable',filtered(),'frpl_pct',-1);
-  document.getElementById('demBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.asian_pct)+'</td><td>'+pct(r.white_pct)+'</td><td>'+pct(r.hispanic_pct)+'</td><td>'+pct(r.black_pct)+'</td><td>'+pct(r.ell_pct)+'</td><td>'+pct(r.sped_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(r)+'</tr>').join(''),'demTable');
+  document.getElementById('demBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+mapPin(r)+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.asian_pct)+'</td><td>'+pct(r.white_pct)+'</td><td>'+pct(r.hispanic_pct)+'</td><td>'+pct(r.black_pct)+'</td><td>'+pct(r.ell_pct)+'</td><td>'+pct(r.sped_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(r)+'</tr>').join(''),'demTable');
 }
 
 /* ---------- scatter (pure canvas) ---------- */
@@ -838,8 +888,144 @@ async function renderLeaderboard(){
     :'<tr><td colspan="5" style="text-align:center;color:#999;padding:16px">No qualifying schools with published data</td></tr>';
 }
 
+/* ---------- map (Leaflet, loaded the first time the tab opens) ---------- */
+let LOCATIONS={}; // school code -> [latitude, longitude, address]
+const PIN_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+function mapPin(r){return LOCATIONS[r.school_code]?'<button type="button" class="pin" data-code="'+r.school_code+'" title="Show on map" aria-label="Show '+r.name+' on the map">'+PIN_SVG+'</button>':''}
+
+const LEAFLET='https://unpkg.com/leaflet@1.9.4/dist/';
+let leafletReady=null;
+function loadLeaflet(){
+  if(!leafletReady){
+    const add=(tag,props)=>new Promise((ok,fail)=>{
+      const el=Object.assign(document.createElement(tag),props,{crossOrigin:'',onload:ok,onerror:()=>{el.remove();fail(new Error('Could not load '+(props.src||props.href)))}});
+      document.head.appendChild(el);
+    });
+    leafletReady=Promise.all([
+      add('link',{rel:'stylesheet',href:LEAFLET+'leaflet.css',integrity:'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY='}),
+      add('script',{src:LEAFLET+'leaflet.js',integrity:'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo='}),
+    ]);
+    leafletReady.catch(()=>{leafletReady=null}); // allow another try
+  }
+  return leafletReady;
+}
+
+// Low to high. The lightness changes too, so the scale doesn't rely on red vs. green alone.
+const MAP_COLORS=['#a3182a','#ea8f9c','#f2dc9b','#7dc48d','#12633a'];
+const MAP_GRAY='#a9a7a0';
+const MAP_BANDS={
+  ela_prof:[.35,.5,.65,.8],math_prof:[.35,.5,.65,.8],sci_prof:[.35,.5,.65,.8],
+  ela_sgp:[40,45,55,60],math_sgp:[40,45,55,60],
+  attendance_pct:[.6,.7,.8,.9],grad_4yr:[.7,.8,.9,.95],kg_ready_pct:[.4,.55,.7,.85],
+  disc_rate:[.005,.01,.02,.04],
+};
+function mapColor(r,metric){
+  if(metric==='type')return TYPE_COLORS[r.type_label]||'#7C5CD6';
+  if(r[metric]==null||lowTested(r,metric))return MAP_GRAY;
+  const band=MAP_BANDS[metric].filter(b=>r[metric]>=b).length;
+  return MAP_COLORS[metric==='disc_rate'?4-band:band];
+}
+function mapLegend(metric){
+  const item=(color,label)=>'<span><i style="background:'+color+'"></i>'+label+'</span>';
+  if(metric==='type')return Object.entries(TYPE_COLORS).map(([t,c])=>item(c,t)).join('')+item('#7C5CD6','Several levels (K-8, 6-12, K-12)');
+  const bands=MAP_BANDS[metric],show=v=>metric.endsWith('_sgp')?v:+(v*100).toFixed(1)+'%';
+  const labels=['Under '+show(bands[0]),...bands.slice(1).map((b,i)=>show(bands[i])+' to '+show(b)),show(bands[3])+' or more'];
+  const colors=metric==='disc_rate'?[...MAP_COLORS].reverse():MAP_COLORS;
+  return labels.map((l,i)=>item(colors[i],l)).join('')+item(MAP_GRAY,metric.endsWith('_prof')?'No score, or under 80% tested':'No published value');
+}
+function mapPopup(r){
+  const val=k=>r[k]==null?'-':k.endsWith('_sgp')?r[k]+marks(r,k):sign(r,k)+pct(r[k])+marks(r,k);
+  const line=(label,k)=>r[k]==null&&!k.endsWith('_prof')?'':'<span>'+label+'</span><b>'+val(k)+'</b>';
+  const [lat,lon,address]=LOCATIONS[r.school_code];
+  return'<div class="mp-name">'+r.name+'</div>'+typeChip(r.type_label)+altBadge(r)+
+    '<div class="mp-sub">'+r.district_name+'<br>'+address+'<br>'+r.enrollment+' students</div>'+
+    '<div class="mp-grid">'+line('ELA','ela_prof')+line('Math','math_prof')+line('Science','sci_prof')+line('ELA growth','ela_sgp')+line('Math growth','math_sgp')+line('Attendance','attendance_pct')+line('4-year graduation','grad_4yr')+line('Kindergarten ready','kg_ready_pct')+line('Discipline rate','disc_rate')+'</div>'+
+    '<a class="mp-link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+lat+','+lon+'">Directions ↗</a>';
+}
+
+let MAP=null,mapLayer=null,mapDots=[],mapView='',mapFocus=null,mapRun=0;
+function createMap(){
+  document.getElementById('mapMsg').remove();
+  // The page keeps scrolling normally until the map is clicked.
+  MAP=L.map('schoolMap',{scrollWheelZoom:false,maxZoom:18});
+  MAP.on('click popupopen',()=>MAP.scrollWheelZoom.enable());
+  MAP.on('mouseout',()=>MAP.scrollWheelZoom.disable());
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(MAP);
+  mapLayer=L.layerGroup().addTo(MAP);
+  MAP.on('zoomend',placeDots);
+}
+// Schools in the same building (within about 60 m) sit side by side at every zoom level.
+function groupDots(){
+  const groups=[];
+  mapDots.forEach(d=>{
+    const g=groups.find(g=>g[0].at.distanceTo(d.at)<60);
+    if(g)g.push(d);else groups.push([d]);
+  });
+  groups.forEach(g=>g.forEach((d,i)=>{
+    const angle=2*Math.PI*i/g.length,radius=g.length>1?(g.length>2?11:8):0;
+    d.shift=[Math.cos(angle)*radius,Math.sin(angle)*radius];
+  }));
+}
+function placeDots(){
+  const zoom=MAP.getZoom();
+  mapDots.forEach(d=>d.dot.setLatLng(MAP.unproject(MAP.project(d.at,zoom).add(d.shift),zoom)));
+}
+function mapNote(text){const el=document.getElementById('mapMsg');if(el)el.textContent=text;else document.getElementById('mapCount').textContent=text}
+async function renderMap(){
+  const run=++mapRun,year=currentYear,all=document.getElementById('mapScope').value==='all';
+  const metric=document.getElementById('mapMetric').value,slug=document.getElementById('districtSel').value;
+  document.getElementById('mapLegend').innerHTML=mapLegend(metric);
+  let schools;
+  try{
+    [,schools]=await Promise.all([loadLeaflet(),all?loadAllSchools(year):DATA]);
+  }catch(err){
+    console.error(err);
+    if(run===mapRun)mapNote('The map couldn\'t load. Check your connection, then open this tab again.');
+    return;
+  }
+  if(run!==mapRun||activePanel!=='map')return; // something else was picked while loading
+  if(!MAP)createMap();
+  MAP.invalidateSize();
+  const district=INDEX.districts.find(d=>d.slug===slug).district;
+  const wanted=schools.filter(r=>currentType==='all'||(r.types&&r.types.includes(currentType)));
+  const shown=wanted.filter(r=>LOCATIONS[r.school_code]);
+  mapLayer.clearLayers();
+  mapDots=shown.map(r=>{
+    const rec=r.district_name?r:Object.assign({district_name:district},r),hl=isHL(r.name);
+    const at=L.latLng(LOCATIONS[r.school_code][0],LOCATIONS[r.school_code][1]);
+    const dot=L.circleMarker(at,{radius:hl?11:shown.length>150?6:8,color:hl?'#111':'#fff',weight:hl?3:1.5,fillColor:mapColor(r,metric),fillOpacity:.95});
+    const value=metric==='type'||r[metric]==null?'':': '+(metric.endsWith('_sgp')?r[metric]:sign(r,metric)+pct(r[metric]))+(lowTested(r,metric)?' ⚠':'');
+    dot.bindTooltip(r.name+value,{direction:'top',offset:[0,-8]}).bindPopup(()=>mapPopup(rec),{maxWidth:280});
+    return{code:r.school_code,name:r.name,at,dot,hl};
+  });
+  // Highlighted schools are drawn last so they stay on top.
+  [...mapDots].sort((a,b)=>!!a.hl-!!b.hl).forEach(d=>d.dot.addTo(mapLayer));
+  groupDots();
+  const missing=wanted.filter(r=>!LOCATIONS[r.school_code]);
+  document.getElementById('mapCount').textContent=(shown.length||!wanted.length?shown.length+' school'+(shown.length===1?'':'s')+' shown.':'')+
+    (missing.length?' No location available for '+(missing.length>4?missing.length+' schools':missing.map(r=>r.name).join(', '))+'.':'');
+  // Move the map only when the set of schools changes, not when the color or year does.
+  const view=[all||slug,currentType].join();
+  if(mapDots.length&&(view!==mapView||!MAP._loaded))MAP.fitBounds(L.latLngBounds(mapDots.map(d=>d.at)),{padding:[28,28],maxZoom:14,animate:false});
+  else if(!MAP._loaded)MAP.setView([47.68,-122.2],10);
+  if(mapDots.length)mapView=view;
+  placeDots();
+  const exact=mapFocus==null&&highlightTerm?mapDots.filter(d=>d.name.toLowerCase()===highlightTerm.toLowerCase()):[];
+  const target=mapFocus!=null?mapDots.find(d=>d.code===mapFocus):exact[0];
+  mapFocus=null;
+  if(target){MAP.setView(target.at,Math.max(MAP.getZoom(),14),{animate:false});placeDots();target.dot.openPopup()}
+}
+document.addEventListener('click',e=>{
+  const pin=e.target.closest('.pin');
+  if(!pin)return;
+  mapFocus=+pin.dataset.code;
+  document.getElementById('mapScope').value='one';
+  document.querySelector('.tab[data-panel="map"]').click();
+  document.querySelector('.tabs').scrollIntoView({block:'start'});
+});
+
 /* ---------- wiring ---------- */
-const RENDERS={scores:renderScores,growth:renderGrowth,milestones:renderMilestones,discipline:renderDiscipline,demographics:renderDemographics,scatter:renderScatter,pathways:renderPathways,leaderboard:renderLeaderboard};
+const RENDERS={scores:renderScores,growth:renderGrowth,milestones:renderMilestones,discipline:renderDiscipline,demographics:renderDemographics,scatter:renderScatter,pathways:renderPathways,leaderboard:renderLeaderboard,map:renderMap};
 document.querySelectorAll('.tab').forEach(t=>{
   t.addEventListener('click',()=>{
     document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
@@ -858,12 +1044,16 @@ document.getElementById('rankBy').addEventListener('change',()=>{
   document.getElementById('chainMetric').value=subj;
   const lb=document.getElementById('lbMetric');
   lb.value=lb.value.replace(/^(ela|math|sci)_/,subj+'_');
+  const mm=document.getElementById('mapMetric');
+  mm.value=mm.value.replace(/^(ela|math|sci)_/,subj+'_');
   sortCol=null;
   RENDERS[activePanel]();
 });
 document.getElementById('scatterMetric').addEventListener('change',renderScatter);
 document.getElementById('chainMetric').addEventListener('change',renderPathways);
 document.getElementById('lbMetric').addEventListener('change',renderLeaderboard);
+document.getElementById('mapScope').addEventListener('change',renderMap);
+document.getElementById('mapMetric').addEventListener('change',renderMap);
 document.getElementById('lbType').addEventListener('change',renderLeaderboard);
 document.getElementById('hsFilter').addEventListener('change',renderPathways);
 window.addEventListener('resize',()=>{if(activePanel==='scatter')renderScatter()});
@@ -932,7 +1122,8 @@ function onSelect(){
 }
 async function init(){
   try{
-    INDEX=await fetchJson('data/index.json');
+    // Without locations the site still works, just without pins and dots.
+    [INDEX,LOCATIONS]=await Promise.all([fetchJson('data/index.json'),fetchJson('locations.json').catch(err=>{console.error(err);return{}})]);
     document.querySelectorAll('.district-count').forEach(e=>{e.textContent=INDEX.districts.length});
     const names=INDEX.districts.map(d=>d.district.replace(/ School District$/,'').replace(/^Seattle Public Schools$/,'Seattle'));
     let nameList;

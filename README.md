@@ -34,6 +34,8 @@ The Leaderboard ranks only the districts listed here. Test scores with under 80%
 | Demographics | Enrollment, FRPL (low income), race/ethnicity, ELL, SpEd, HC |
 | Score vs. FRPL | Scatter showing which schools out/under-perform their demographics |
 | K-12 Pathways | Every feeder chain (Elem to Middle to High) as one comparable row |
+| Leaderboard | Top and bottom schools across all covered districts |
+| Map | Where each school is, colored by a chosen metric, with details and directions |
 
 Every metric column has a hover tooltip explaining what it means and citing its exact data source. An "Abbreviation guide" panel (collapsed by default) covers all terms used.
 
@@ -46,6 +48,8 @@ index.html, contact.html    the site (vanilla JS, no build step)
 config.py                   districts, years, data.wa.gov dataset ids, notes per year
 fetch_data.py               data.wa.gov API -> raw/ (not committed)
 process_data.py             raw/ + the two workbooks -> data/
+build_locations.py          OSPI school map CSV -> locations.json
+locations.json              latitude, longitude and address by school code
 FeederFlow.xlsx             feeder chains, one sheet per district (none for Renton)
 HELP_Assessment_Data.xlsx   OSPI school type codes and data notes
 data/index.json             years, districts, notes, what each year is missing
@@ -61,6 +65,7 @@ python3 -m http.server                 # view at http://localhost:8000
 python3 fetch_data.py --force          # download again
 uv run process_data.py                 # rebuild data/
 python3 -m unittest discover tests
+python3 build_locations.py WashingtonStatePublicSchools.csv   # only when schools open or move
 ```
 
 When OSPI publishes a new year, add it to `YEARS` in `config.py`. Discipline has one dataset per year, so add its id to `SOURCES`; 2025-26 discipline was not out on 2026-12-29.
@@ -78,6 +83,7 @@ When OSPI publishes a new year, add it to `YEARS` in `config.py`. Discipline has
 - **Attendance%**: SQSS Regular Attendance, percent of students with fewer than 2 absences per month.
 - **Graduation**: Four-Year adjusted cohort rate.
 - **Join key**: sources are joined on `DistrictCode` and `SchoolCode`, not school names. WaKIDS has neither, so it is joined through the organization ids in the enrollment data.
+- **Map locations**: OSPI's Washington State Public Schools file (geo.wa.gov), matched on `SchoolCode`. A few positions that OSPI lists inconsistently were checked by hand; see `build_locations.py`. The map uses [Leaflet](https://leafletjs.com) and [OpenStreetMap](https://www.openstreetmap.org/copyright) and does not show attendance boundaries.
 - **Privacy suppression**: OSPI hides small student groups (N<10) and caps very high or low values. These appear as dashes or as limits (≤ / ≥) in the dashboard.
 - **Feeder chains**: sourced from official district feeder pattern documents and boundary maps. Where an elementary school's boundary is split between two middle or high schools, each path is a separate row with a note. K-12 Pathways always use the current patterns, whichever year is selected.
 
