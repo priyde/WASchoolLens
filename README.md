@@ -11,16 +11,15 @@ All data comes directly from the [OSPI Washington State Report Card](https://osp
 ---
 
 
-## Districts included (2024-25)
+## Coverage
 
-| District | Slug | Schools | Feeder chains |
-|---|---|---|---|
-| Lake Washington School District | lwsd | 55 | 31 |
-| Bellevue School District | bsd | 30 | 22 |
-| Northshore School District | nsd | 36 | 25 |
-| Issaquah School District | isd | 30 | 16 |
+12 districts: Lake Washington, Bellevue, Northshore, Issaquah, Seattle, Shoreline, Edmonds, Everett, Snohomish, Riverview, Renton and Mercer Island. School years 2014-15 to 2025-26.
 
-**151 schools across 4 districts**, with more planned.
+The **Data year** menu switches between single years and the three-year average, which is the default.
+
+**Rank by** picks ELA or Math as the subject that orders schools. Each table has a **Columns** menu; Science and Enrollment start hidden in Test scores, and choices are remembered in the browser.
+
+The Leaderboard ranks only the districts listed here, and leaves out test scores with under 80% participation.
 
 ---
 
@@ -43,31 +42,28 @@ Every metric column has a hover tooltip explaining what it means and citing its 
 ## Project structure
 
 ```
-WASchoolLens/
-├── index.html           the dashboard (vanilla JS, no frameworks, no build step)
-├── contact.html         About / Contact / Feedback page
-├── process_data.py      ETL pipeline: OSPI Excel files + FeederFlow.xlsx -> JSON
-├── FeederFlow.xlsx       feeder chain data for all districts (one sheet per district)
-├── data/
-│   ├── districts.json   index of available districts
-│   ├── lwsd.json
-│   ├── bsd.json
-│   ├── nsd.json
-│   └── isd.json
-└── README.md
+index.html, contact.html    the site (vanilla JS, no build step)
+config.py                   districts, years, data.wa.gov dataset ids, notes per year
+fetch_data.py               data.wa.gov API -> raw/ (not committed)
+process_data.py             raw/ + the two workbooks -> data/
+FeederFlow.xlsx             feeder chains, one sheet per district (none for Renton)
+HELP_Assessment_Data.xlsx   OSPI school type codes and data notes
+data/index.json             years, districts, notes, what each year is missing
+data/<year>/<slug>.json     one district in one school year
+data/avg3/<slug>.json       the three-year average
+tests/                      checks on the pipeline and the committed data
 ```
 
-## Data notes & methodology
+## Run and update
 
-- **Proficiency**: OSPI "Percent Consistent Grade Level Knowledge And Above" from the Smarter Balanced Assessment (ELA/Math, grades 3-8 and 10) and WCAS (Science, grades 5/8/11). WA-AIM alternate assessment results are excluded, matching OSPI's own school-level reporting.
-- **SGP**: median Student Growth Percentile, grades 4-8, spring administrations. 1-33 = low growth, 34-66 = typical, 67-99 = high growth.
-- **KG Ready%**: WaKIDS, percent of kindergartners ready in all 6 developmental domains. Reporting the language and literacy domains is optional for districts, which can affect this number.
-- **Attendance%**: SQSS Regular Attendance, percent of students attending 90%+ of days (fewer than 2 absences per month).
-- **Graduation**: Four-Year adjusted cohort rate.
-- **Pipeline join key**: all data sources are joined on `SchoolCode` (an OSPI integer identifier), not school name strings, for robustness against naming variations and renames.
-- **WaKIDS bridge**: the WaKIDS file lacks `SchoolCode`, so it is joined via a `SchoolOrganizationId` to `SchoolCode` bridge table built from the enrollment file.
-- **Privacy suppression**: OSPI redacts small student groups (N<10) and applies top/bottom range capping. Suppressed values appear as dashes or as capped (less than / greater than) bounds in the dashboard.
-- **Feeder chains**: sourced from official district feeder pattern documents and boundary maps. Geographic splits, where an elementary school's attendance boundary is divided between two middle or high schools, are shown as separate rows with explanatory notes.
+```
+python3 -m http.server                 # view at http://localhost:8000
+python3 fetch_data.py --force          # download again
+uv run process_data.py                 # rebuild data/
+python3 -m unittest discover tests
+```
+
+When OSPI publishes a new year, add it to `YEARS` in `config.py`. Discipline has one dataset per year, so add its id to `SOURCES`; 2025-26 discipline was not out on 2026-12-29.
 
 ---
 

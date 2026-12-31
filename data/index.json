@@ -1,0 +1,31 @@
+{
+"average":{"id":"avg3","years":["2023-24","2024-25","2025-26"],"other_windows":{"disc_rate":["2022-23","2023-24","2024-25"]}},
+"years":[
+{"id":"2025-26","notes":[],"missing":["disc_rate"]},
+{"id":"2024-25","notes":[],"missing":[]},
+{"id":"2023-24","notes":[],"missing":[]},
+{"id":"2022-23","notes":[],"missing":[]},
+{"id":"2021-22","notes":[],"missing":["ela_sgp","math_sgp"]},
+{"id":"2020-21","notes":["Scores are from tests delayed to fall 2021 and covered fewer students. Attendance reflects pandemic schooling."],"missing":["ela_sgp","math_sgp"]},
+{"id":"2019-20","notes":["Spring 2020 state tests were cancelled because of COVID-19. Attendance was also affected by the closures."],"missing":["ela_prof","math_prof","sci_prof","ela_sgp","math_sgp"]},
+{"id":"2018-19","notes":[],"missing":[]},
+{"id":"2017-18","notes":[],"missing":[]},
+{"id":"2016-17","notes":["Science comes from the tests used before WCAS (MSP/HSPE, or the Biology end-of-course exam for high schools), so don't compare it with 2017-18 or later."],"missing":[]},
+{"id":"2015-16","notes":["Science comes from the tests used before WCAS (MSP/HSPE, or the Biology end-of-course exam for high schools), so don't compare it with 2017-18 or later."],"missing":[]},
+{"id":"2014-15","notes":["Science comes from the tests used before WCAS (MSP/HSPE, or the Biology end-of-course exam for high schools), so don't compare it with 2017-18 or later."],"missing":[]}
+],
+"districts":[
+{"slug":"lwsd","district":"Lake Washington School District","district_code":17414,"school_counts":{"2014-15":52,"2015-16":52,"2016-17":52,"2017-18":53,"2018-19":55,"2019-20":55,"2020-21":56,"2021-22":57,"2022-23":57,"2023-24":54,"2024-25":55,"2025-26":54,"avg3":54}},
+{"slug":"bsd","district":"Bellevue School District","district_code":17405,"school_counts":{"2014-15":29,"2015-16":30,"2016-17":29,"2017-18":30,"2018-19":31,"2019-20":31,"2020-21":31,"2021-22":31,"2022-23":32,"2023-24":30,"2024-25":30,"2025-26":30,"avg3":30}},
+{"slug":"nsd","district":"Northshore School District","district_code":17417,"school_counts":{"2014-15":34,"2015-16":35,"2016-17":36,"2017-18":35,"2018-19":35,"2019-20":36,"2020-21":37,"2021-22":36,"2022-23":35,"2023-24":36,"2024-25":36,"2025-26":35,"avg3":35}},
+{"slug":"isd","district":"Issaquah School District","district_code":17411,"school_counts":{"2014-15":27,"2015-16":27,"2016-17":27,"2017-18":27,"2018-19":27,"2019-20":28,"2020-21":27,"2021-22":30,"2022-23":30,"2023-24":30,"2024-25":30,"2025-26":30,"avg3":30}},
+{"slug":"sps","district":"Seattle Public Schools","district_code":17001,"school_counts":{"2014-15":104,"2015-16":106,"2016-17":103,"2017-18":109,"2018-19":107,"2019-20":109,"2020-21":107,"2021-22":107,"2022-23":107,"2023-24":107,"2024-25":107,"2025-26":107,"avg3":107}},
+{"slug":"shsd","district":"Shoreline School District","district_code":17412,"school_counts":{"2014-15":19,"2015-16":19,"2016-17":18,"2017-18":18,"2018-19":18,"2019-20":18,"2020-21":17,"2021-22":17,"2022-23":17,"2023-24":17,"2024-25":17,"2025-26":16,"avg3":16}},
+{"slug":"esd","district":"Edmonds School District","district_code":31015,"school_counts":{"2014-15":39,"2015-16":39,"2016-17":39,"2017-18":38,"2018-19":38,"2019-20":38,"2020-21":38,"2021-22":40,"2022-23":38,"2023-24":37,"2024-25":37,"2025-26":36,"avg3":36}},
+{"slug":"eps","district":"Everett School District","district_code":31002,"school_counts":{"2014-15":29,"2015-16":29,"2016-17":29,"2017-18":29,"2018-19":29,"2019-20":30,"2020-21":30,"2021-22":31,"2022-23":31,"2023-24":30,"2024-25":31,"2025-26":30,"avg3":30}},
+{"slug":"snosd","district":"Snohomish School District","district_code":31201,"school_counts":{"2014-15":17,"2015-16":18,"2016-17":18,"2017-18":18,"2018-19":17,"2019-20":17,"2020-21":17,"2021-22":17,"2022-23":18,"2023-24":18,"2024-25":18,"2025-26":18,"avg3":18}},
+{"slug":"rvsd","district":"Riverview School District","district_code":17407,"school_counts":{"2014-15":8,"2015-16":8,"2016-17":9,"2017-18":9,"2018-19":9,"2019-20":9,"2020-21":9,"2021-22":9,"2022-23":9,"2023-24":7,"2024-25":7,"2025-26":7,"avg3":7}},
+{"slug":"rsd","district":"Renton School District","district_code":17403,"school_counts":{"2014-15":27,"2015-16":27,"2016-17":26,"2017-18":27,"2018-19":28,"2019-20":28,"2020-21":28,"2021-22":29,"2022-23":28,"2023-24":29,"2024-25":29,"2025-26":29,"avg3":29}},
+{"slug":"misd","district":"Mercer Island School District","district_code":17400,"school_counts":{"2014-15":5,"2015-16":5,"2016-17":6,"2017-18":6,"2018-19":6,"2019-20":6,"2020-21":6,"2021-22":6,"2022-23":6,"2023-24":6,"2024-25":6,"2025-26":6,"avg3":6}}
+]
+}

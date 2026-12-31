@@ -11,7 +11,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Inter',ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;background:#f5f5f3;color:#1a1a18;font-size:14px;line-height:1.5;font-weight:400;-webkit-font-smoothing:antialiased}
 .header{background:linear-gradient(135deg,#0f3f66 0%,#17629e 100%);color:#fff;padding:18px 24px}
-.header-inner{max-width:1140px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.header-inner{max-width:1400px;margin:0 auto;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 .wa-map-wrap{flex-shrink:0;display:inline-block;cursor:help}
 .wa-map-wrap.tt{border-bottom:none}
 .wa-map{width:78px;height:auto;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.2))}
@@ -19,8 +19,8 @@ body{font-family:'Inter',ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe U
 .brand{font-size:24px;font-weight:700;letter-spacing:-.03em;font-family:'Inter',sans-serif}
 .brand .lens{color:#7fc4ff}
 .tagline{font-size:13px;opacity:.85}
-.subbar{max-width:1140px;margin:6px auto 0;font-size:12px;opacity:.75}
-.main{max-width:1140px;margin:0 auto;padding:20px 16px 8px}
+.subbar{max-width:1400px;margin:6px auto 0;font-size:12px;opacity:.75}
+.main{max-width:1400px;margin:0 auto;padding:20px 16px 8px}
 .controls{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;align-items:flex-end}
 .ctrl-group{display:flex;flex-direction:column;gap:4px}
 .ctrl-label{font-size:11px;color:#6b6b67;text-transform:uppercase;letter-spacing:.04em;font-weight:600}
@@ -74,7 +74,7 @@ th.sc-type{background:#f8f7f4;z-index:4}
 tr.highlighted td.sc-name,tr.highlighted td.sc-type{background:#CFE6FB!important}
 #scoreTable,#growthTable,#mileTable,#discTable,#demTable{table-layout:fixed}
 .bar-wrap{display:flex;align-items:center;gap:6px}
-.bar-bg{flex:1;height:10px;background:#f0ede8;border-radius:4px;overflow:hidden;min-width:48px}
+.bar-bg{flex:1;height:10px;background:#f0ede8;border-radius:4px;overflow:hidden;min-width:22px}
 .bar-fill{height:100%;border-radius:4px;transition:width .3s}
 .bar-val{font-size:12px;color:#6b6b67;min-width:38px;text-align:right}
 .chip{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
@@ -134,7 +134,7 @@ tr.highlighted td.rank-cell{color:#0f3f66}
 .traj{font-size:13px;margin-left:5px}
 .traj-up{color:#1D9E75}.traj-down{color:#D85A30}.traj-flat{color:#9a978e}
 .mini{font-size:11px;color:#6b6b67}
-.footer{max-width:1140px;margin:24px auto 0;padding:18px 16px 28px;border-top:1px solid #e0ddd5;font-size:12px;color:#6b6b67;line-height:1.7}
+.footer{max-width:1400px;margin:24px auto 0;padding:18px 16px 28px;border-top:1px solid #e0ddd5;font-size:12px;color:#6b6b67;line-height:1.7}
 .footer a{color:#17629e;text-decoration:none}
 .loading,.error-box{max-width:680px;margin:60px auto;text-align:center;color:#6b6b67;font-size:14px;line-height:1.7}
 .error-box{background:#fff;border:1px solid #e0ddd5;border-radius:10px;padding:24px}
@@ -144,7 +144,23 @@ tr.highlighted td.rank-cell{color:#0f3f66}
 td.sc-type{position:static;box-shadow:none}
 th.sc-type{left:auto}
 }
+.mark{border-bottom:none;font-size:10.5px;color:#9a6a00;margin-left:3px}
+.mark-years{color:#8a8880}
+.empty-row{text-align:center;color:#8a8880;padding:22px!important}
+.panel .table-wrap th{white-space:normal;vertical-align:bottom;padding-left:9px;padding-right:9px}
+.panel .table-wrap td{padding-left:9px;padding-right:9px}
+.panel .table-wrap .th-sub{white-space:normal}
+.bar-val{white-space:nowrap}
+.col-menu{position:relative;width:max-content;margin:0 0 8px auto;font-size:12px}
+.col-menu summary{cursor:pointer;list-style:none;padding:5px 11px;border:1px solid #d0cdc5;border-radius:8px;background:#fff;color:#5b5a55;font-weight:500;user-select:none}
+.col-menu summary::-webkit-details-marker{display:none}
+.col-menu summary:hover,.col-menu[open] summary{border-color:#17629e;color:#0f3f66}
+.col-list{position:absolute;right:0;top:calc(100% + 4px);z-index:50;background:#fff;border:1px solid #d0cdc5;border-radius:9px;padding:6px;min-width:180px;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.col-list label{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.col-list label:hover{background:#EAF3FE}
+.lb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
 </style>
+<style id="hiddenCols"></style>
 </head>
 <body>
 
@@ -192,16 +208,24 @@ th.sc-type{left:auto}
     </select>
   </div>
   <div class="ctrl-group">
+    <div class="ctrl-label tt">Rank by<span class="tt-box">The subject used to order and rank schools in Test scores, Growth, Score vs. FRPL, K-12 Pathways and the Leaderboard. You can still click any column header to sort by it.</span></div>
+    <select id="rankBy" style="min-width:90px">
+      <option value="ela">ELA</option>
+      <option value="math">Math</option>
+    </select>
+  </div>
+  <div class="ctrl-group">
     <div class="ctrl-label">Highlight school</div>
     <input type="text" id="searchBox" style="min-width:210px" placeholder="Type school name to highlight…">
   </div>
   <div class="ctrl-group">
-    <div class="ctrl-label tt">Academic year<span class="tt-box">Currently showing 2024-25 data, the most recent OSPI Report Card release. More years will be added as new data becomes available each fall.</span></div>
-    <select id="yearSel" disabled style="color:#999;background:#f0ede8;cursor:not-allowed">
-      <option>2024-25</option>
+    <div class="ctrl-label tt">Data year<span class="tt-box">Show the average of the latest three school years (default, smooths out one-year swings), or a single year back to 2014-15.</span></div>
+    <select id="yearSel">
     </select>
   </div>
 </div>
+
+<div class="info-note" id="yearNote"></div>
 
 <div class="glossary">
   <div class="glossary-title" onclick="toggleGlossary()">
@@ -213,6 +237,8 @@ th.sc-type{left:auto}
       <div class="glossary-section">Test scores &amp; assessments</div>
       <div class="glossary-item"><span class="glossary-term">ELA</span><span class="glossary-def">English Language Arts: reading and writing proficiency</span></div>
       <div class="glossary-item"><span class="glossary-term">Prof%</span><span class="glossary-def">% of tested students at or above grade-level standard</span></div>
+      <div class="glossary-item"><span class="glossary-term">⚠ mark</span><span class="glossary-def">Fewer than 80% of expected students took this test, so the score may not represent the whole school. Common for high school science</span></div>
+      <div class="glossary-item"><span class="glossary-term">≤ / ≥ / ≈</span><span class="glossary-def">OSPI published only a limit, not the exact value, to protect privacy. Averages that include such a year carry the same sign</span></div>
       <div class="glossary-item"><span class="glossary-term">SBA / SBAC</span><span class="glossary-def">Smarter Balanced Assessment: Washington's ELA &amp; Math state test (grades 3-8 and 10)</span></div>
       <div class="glossary-item"><span class="glossary-term">WCAS</span><span class="glossary-def">Washington Comprehensive Assessment of Science (grades 5, 8, 11)</span></div>
       <div class="glossary-section">Growth &amp; milestones</div>
@@ -236,14 +262,14 @@ th.sc-type{left:auto}
 </div>
 
 <div class="tabs">
-  <button class="tab tt active" data-panel="scores">📊 Test scores<span class="tt-box">ELA, Math &amp; Science proficiency for every school.<span class="tt-src">Source: Smarter Balanced Assessment (SBA) &amp; WCAS, 2024-25.</span></span></button>
+  <button class="tab tt active" data-panel="scores">📊 Test scores<span class="tt-box">ELA, Math &amp; Science proficiency for every school.<span class="tt-src">Source: Smarter Balanced Assessment (SBA) &amp; WCAS.</span></span></button>
   <button class="tab tt" data-panel="growth">📈 Growth (SGP)<span class="tt-box">How fast students grow year-over-year compared with academic peers statewide, independent of where they started.<span class="tt-src">Source: OSPI Student Growth file (CEDARS), grades 4-8.</span></span></button>
   <button class="tab tt" data-panel="milestones">🎯 Milestones<span class="tt-box">Key K-12 milestones: kindergarten readiness, attendance, 9th grade on-track, dual credit, and 4-year graduation.<span class="tt-src">Source: WaKIDS, SQSS &amp; Graduation files.</span></span></button>
   <button class="tab tt" data-panel="discipline">⚠️ Discipline<span class="tt-box">Exclusionary discipline rates (suspensions and expulsions) for every school.<span class="tt-src">Source: OSPI Discipline file (CEDARS).</span></span></button>
-  <button class="tab tt" data-panel="demographics">👥 Demographics<span class="tt-box">Enrollment counts and the ethnic, income, and program makeup of each school.<span class="tt-src">Source: OSPI enrollment file, Oct 1 2024-25 snapshot.</span></span></button>
+  <button class="tab tt" data-panel="demographics">👥 Demographics<span class="tt-box">Enrollment counts and the ethnic, income, and program makeup of each school.<span class="tt-src">Source: OSPI enrollment file, Oct 1 snapshot.</span></span></button>
   <button class="tab tt" data-panel="scatter">🔍 Score vs. FRPL<span class="tt-box">A scatter plot comparing each school's proficiency to its low-income (FRPL) rate. Reveals which schools over- or under-perform their demographics.<span class="tt-src">Source: OSPI assessment &amp; enrollment files.</span></span></button>
   <button class="tab tt" data-panel="pathways">🏫 K-12 Pathways<span class="tab-badge">NEW</span><span class="tt-box">Follow a complete K-12 journey (elementary to middle to high school) based on official district feeder patterns, with scores and milestones at every step.<span class="tt-src">Source: district feeder pattern documents + all metrics above.</span></span></button>
-  <button class="tab tt" data-panel="leaderboard">🏆 Leaderboard<span class="tab-badge gold">NEW</span><span class="tt-box">See how schools stack up against every other school in Washington, not just their own district. Pick a metric and see who's #1 statewide.<span class="tt-src">Schools under 100 students, and institutional/special-ed/reengagement programs, are excluded for fair comparison. Choice and magnet programs (marked with a badge) are included.</span></span></button>
+  <button class="tab tt" data-panel="leaderboard">🏆 Leaderboard<span class="tab-badge gold">NEW</span><span class="tt-box">See how schools stack up across all the districts covered here, not just their own. Pick a metric and see who's #1.<span class="tt-src">Schools under 100 students, and institutional/special-ed/reengagement programs, are excluded for fair comparison. Choice and magnet programs (marked with a badge) are included.</span></span></button>
 </div>
 
 <div id="scores" class="panel active">
@@ -252,13 +278,13 @@ th.sc-type{left:auto}
     <thead><tr>
       <th class="sc-name" data-col="name">School <i class="sort-icon"></i></th>
       <th class="sc-type" data-col="type">Type <i class="sort-icon"></i></th>
-      <th style="width:210px" data-col="ela_prof"><span class="tt">ELA prof%<span class="tt-box">Percent of students meeting grade-level standard in English Language Arts.<span class="tt-src">Source: Smarter Balanced Assessment (SBA), grades 3-8 &amp; 10. Excludes WA-AIM alternate assessment.</span></span></span> <i class="sort-icon"></i><span class="th-sub">English Language Arts</span></th>
-      <th style="width:210px" data-col="math_prof"><span class="tt">Math prof%<span class="tt-box">Percent of students meeting grade-level standard in Math.<span class="tt-src">Source: Smarter Balanced Assessment (SBA), grades 3-8 &amp; 10. Excludes WA-AIM alternate assessment.</span></span></span> <i class="sort-icon"></i></th>
-      <th style="width:210px" data-col="sci_prof"><span class="tt">Science prof%<span class="tt-box">Percent of students meeting grade-level standard in Science.<span class="tt-src">Source: WCAS, Washington Comprehensive Assessment of Science, grades 5, 8 &amp; 11.</span></span></span> <i class="sort-icon"></i></th>
-      <th style="width:95px" data-col="enrollment"><span class="tt">Enrollment<span class="tt-box">Total number of students enrolled at the school.<span class="tt-src">Source: OSPI enrollment file, October 1, 2024-25 snapshot.</span></span></span> <i class="sort-icon"></i></th>
-      <th style="width:85px" data-col="frpl_pct"><span class="tt">FRPL%<span class="tt-box">Share of students qualifying for Free &amp; Reduced Price Lunch, the standard proxy for low-income enrollment.<span class="tt-src">Source: OSPI enrollment file, October 1 snapshot.</span></span></span> <i class="sort-icon"></i><span class="th-sub">Low income</span></th>
-      <th style="width:85px" data-col="hc_pct"><span class="tt">HC%<span class="tt-box">Percent of students enrolled in the Highly Capable (gifted) program. Schools hosting a self-contained HC program like Quest will show higher HC% and this can skew proficiency scores upward.<span class="tt-src">Source: OSPI enrollment file, October 1 snapshot.</span></span></span> <i class="sort-icon"></i><span class="th-sub">Highly Capable</span></th>
-      <th style="width:50px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort.</span></span></th>
+      <th style="width:130px" data-col="ela_prof"><span class="tt">ELA prof%<span class="tt-box">Percent of tested students meeting grade-level standard in English Language Arts.<span class="tt-src">Source: Smarter Balanced Assessment (SBA), grades 3-8 &amp; 10. Excludes WA-AIM alternate assessment.</span></span></span> <i class="sort-icon"></i><span class="th-sub">English Language Arts</span></th>
+      <th style="width:130px" data-col="math_prof"><span class="tt">Math prof%<span class="tt-box">Percent of tested students meeting grade-level standard in Math.<span class="tt-src">Source: Smarter Balanced Assessment (SBA), grades 3-8 &amp; 10. Excludes WA-AIM alternate assessment.</span></span></span> <i class="sort-icon"></i></th>
+      <th style="width:130px" data-col="sci_prof"><span class="tt">Science prof%<span class="tt-box">Percent of tested students meeting grade-level standard in Science.<span class="tt-src">Source: WCAS, Washington Comprehensive Assessment of Science, grades 5, 8 &amp; 11.</span></span></span> <i class="sort-icon"></i></th>
+      <th style="width:95px" data-col="enrollment"><span class="tt">Enrollment<span class="tt-box">Total number of students enrolled at the school.<span class="tt-src">Source: OSPI enrollment file, October 1 snapshot.</span></span></span> <i class="sort-icon"></i></th>
+      <th style="width:80px" data-col="frpl_pct"><span class="tt">FRPL%<span class="tt-box">Share of students qualifying for Free &amp; Reduced Price Lunch, the standard proxy for low-income enrollment.<span class="tt-src">Source: OSPI enrollment file, October 1 snapshot.</span></span></span> <i class="sort-icon"></i><span class="th-sub">Low income</span></th>
+      <th style="width:80px" data-col="hc_pct"><span class="tt">HC%<span class="tt-box">Percent of students enrolled in the Highly Capable (gifted) program. Schools hosting a self-contained HC program like Quest will show higher HC% and this can skew proficiency scores upward.<span class="tt-src">Source: OSPI enrollment file, October 1 snapshot.</span></span></span> <i class="sort-icon"></i><span class="th-sub">Highly Capable</span></th>
+      <th style="width:50px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort. Blank when sorted by name or when the school has no value.</span></span></th>
     </tr></thead>
     <tbody id="scoreBody"></tbody>
   </table></div><div class="fade-cue" id="scoreTableFade"></div></div>
@@ -271,31 +297,31 @@ th.sc-type{left:auto}
     <thead><tr>
       <th class="sc-name" data-col="name">School <i class="sort-icon"></i></th>
       <th class="sc-type" data-col="type">Type <i class="sort-icon"></i></th>
-      <th style="width:200px" data-col="ela_sgp"><span class="tt">ELA growth (SGP)<span class="tt-box">Median Student Growth Percentile in ELA. Measures how much students grew compared with peers statewide who had similar prior scores. Requires two consecutive years of test data.<span class="tt-src">Source: OSPI Student Growth file (CEDARS). Spring SBA administrations only.</span></span></span> <i class="sort-icon"></i><span class="th-sub">Student Growth Percentile</span></th>
-      <th style="width:200px" data-col="math_sgp"><span class="tt">Math growth (SGP)<span class="tt-box">Median Student Growth Percentile in Math, using the same methodology as ELA growth.<span class="tt-src">Source: OSPI Student Growth file (CEDARS).</span></span></span> <i class="sort-icon"></i></th>
-      <th style="width:150px" data-col="ela_prof">ELA prof% <i class="sort-icon"></i></th>
-      <th style="width:150px" data-col="math_prof">Math prof% <i class="sort-icon"></i></th>
-      <th style="width:85px" data-col="frpl_pct">FRPL% <i class="sort-icon"></i><span class="th-sub">Low income</span></th>
-      <th style="width:85px" data-col="hc_pct"><span class="tt">HC%<span class="tt-box">Percent of students enrolled in the Highly Capable (gifted) program. Schools hosting a self-contained HC program like Quest will show higher HC% and this can skew proficiency scores upward.<span class="tt-src">Source: OSPI enrollment file, October 1 snapshot.</span></span></span> <i class="sort-icon"></i><span class="th-sub">Highly Capable</span></th>
-      <th style="width:50px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort.</span></span></th>
+      <th style="width:145px" data-col="ela_sgp"><span class="tt">ELA growth (SGP)<span class="tt-box">Median Student Growth Percentile in ELA. Measures how much students grew compared with peers statewide who had similar prior scores. Requires two consecutive years of test data.<span class="tt-src">Source: OSPI Student Growth file (CEDARS). Spring SBA administrations only.</span></span></span> <i class="sort-icon"></i><span class="th-sub">Student Growth Percentile</span></th>
+      <th style="width:145px" data-col="math_sgp"><span class="tt">Math growth (SGP)<span class="tt-box">Median Student Growth Percentile in Math, using the same methodology as ELA growth.<span class="tt-src">Source: OSPI Student Growth file (CEDARS).</span></span></span> <i class="sort-icon"></i></th>
+      <th style="width:130px" data-col="ela_prof">ELA prof% <i class="sort-icon"></i></th>
+      <th style="width:130px" data-col="math_prof">Math prof% <i class="sort-icon"></i></th>
+      <th style="width:80px" data-col="frpl_pct">FRPL% <i class="sort-icon"></i><span class="th-sub">Low income</span></th>
+      <th style="width:80px" data-col="hc_pct"><span class="tt">HC%<span class="tt-box">Percent of students enrolled in the Highly Capable (gifted) program. Schools hosting a self-contained HC program like Quest will show higher HC% and this can skew proficiency scores upward.<span class="tt-src">Source: OSPI enrollment file, October 1 snapshot.</span></span></span> <i class="sort-icon"></i><span class="th-sub">Highly Capable</span></th>
+      <th style="width:50px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort. Blank when sorted by name or when the school has no value.</span></span></th>
     </tr></thead>
     <tbody id="growthBody"></tbody>
   </table></div><div class="fade-cue" id="growthTableFade"></div></div>
 </div>
 
 <div id="milestones" class="panel">
-  <div class="info-note">Milestones along the K-12 journey: kindergarten readiness at the start, attendance throughout, and on-track / dual credit / graduation outcomes in high school. Dashes mean the metric doesn't apply to that school level or was suppressed for privacy.</div>
+  <div class="info-note">Milestones along the K-12 journey: kindergarten readiness at the start, attendance throughout, and on-track / dual credit / graduation outcomes in high school. Dashes mean the metric doesn't apply to that school level, was suppressed for privacy, or wasn't published for that year.</div>
   <div class="table-outer"><div class="table-wrap" id="mileTableWrap"><table id="mileTable">
     <thead><tr>
       <th class="sc-name" data-col="name">School <i class="sort-icon"></i></th>
       <th class="sc-type" data-col="type">Type <i class="sort-icon"></i></th>
-      <th style="width:155px" data-col="kg_ready_pct"><span class="tt">KG Ready%<span class="tt-box">Percent of entering kindergartners ready in all 6 WaKIDS domains: social-emotional, physical, language, cognitive, literacy, and math. Note: reporting the language &amp; literacy domains is optional for districts, which can affect this number.<span class="tt-src">Source: WaKIDS (Washington Kindergarten Inventory of Developing Skills).</span></span></span> <i class="sort-icon"></i><span class="th-sub">Kindergarten readiness</span></th>
-      <th style="width:155px" data-col="attendance_pct"><span class="tt">Attendance%<span class="tt-box">Percent of students with fewer than 2 absences per month, OSPI's "Regular Attendance" measure. Both excused and unexcused full-day absences count.<span class="tt-src">Source: OSPI SQSS file (CEDARS attendance records).</span></span></span> <i class="sort-icon"></i><span class="th-sub">Regular attendance</span></th>
-      <th style="width:155px" data-col="ninth_on_track_pct"><span class="tt">9th On Track%<span class="tt-box">Percent of first-time 9th graders who earned every credit they attempted. A strong early predictor of on-time graduation.<span class="tt-src">Source: OSPI SQSS file. High schools only.</span></span></span> <i class="sort-icon"></i><span class="th-sub">Freshman credit success</span></th>
-      <th style="width:155px" data-col="dual_credit_pct"><span class="tt">Dual Credit%<span class="tt-box">Percent of students (grades 9-12) completing at least one dual credit course: AP, IB, Running Start, College in the HS, Cambridge, or CTE dual credit.<span class="tt-src">Source: OSPI SQSS file. High schools only.</span></span></span> <i class="sort-icon"></i><span class="th-sub">AP / IB / Running Start</span></th>
-      <th style="width:155px" data-col="grad_4yr"><span class="tt">Grad 4yr%<span class="tt-box">Percent of the adjusted 9th-grade cohort graduating within four years.<span class="tt-src">Source: OSPI Graduation file (P210 via CEDARS), Four-Year cohort.</span></span></span> <i class="sort-icon"></i><span class="th-sub">4-year graduation</span></th>
-      <th style="width:85px" data-col="frpl_pct">FRPL% <i class="sort-icon"></i><span class="th-sub">Low income</span></th>
-      <th style="width:50px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort.</span></span></th>
+      <th style="width:128px" data-col="kg_ready_pct"><span class="tt">KG Ready%<span class="tt-box">Percent of entering kindergartners ready in all 6 WaKIDS domains: social-emotional, physical, language, cognitive, literacy, and math. Note: reporting the language &amp; literacy domains is optional for districts, which can affect this number.<span class="tt-src">Source: WaKIDS (Washington Kindergarten Inventory of Developing Skills).</span></span></span> <i class="sort-icon"></i><span class="th-sub">Kindergarten readiness</span></th>
+      <th style="width:128px" data-col="attendance_pct"><span class="tt">Attendance%<span class="tt-box">Percent of students with fewer than 2 absences per month, OSPI's "Regular Attendance" measure. Both excused and unexcused full-day absences count.<span class="tt-src">Source: OSPI SQSS file (CEDARS attendance records).</span></span></span> <i class="sort-icon"></i><span class="th-sub">Regular attendance</span></th>
+      <th style="width:128px" data-col="ninth_on_track_pct"><span class="tt">9th On Track%<span class="tt-box">Percent of first-time 9th graders who earned every credit they attempted. A strong early predictor of on-time graduation.<span class="tt-src">Source: OSPI SQSS file. High schools only.</span></span></span> <i class="sort-icon"></i><span class="th-sub">Freshman credit success</span></th>
+      <th style="width:128px" data-col="dual_credit_pct"><span class="tt">Dual Credit%<span class="tt-box">Percent of students (grades 9-12) completing at least one dual credit course: AP, IB, Running Start, College in the HS, Cambridge, or CTE dual credit.<span class="tt-src">Source: OSPI SQSS file. High schools only.</span></span></span> <i class="sort-icon"></i><span class="th-sub">AP / IB / Running Start</span></th>
+      <th style="width:128px" data-col="grad_4yr"><span class="tt">Grad 4yr%<span class="tt-box">Percent of the adjusted 9th-grade cohort graduating within four years.<span class="tt-src">Source: OSPI Graduation file (P210 via CEDARS), Four-Year cohort.</span></span></span> <i class="sort-icon"></i><span class="th-sub">4-year graduation</span></th>
+      <th style="width:80px" data-col="frpl_pct">FRPL% <i class="sort-icon"></i><span class="th-sub">Low income</span></th>
+      <th style="width:50px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort. Blank when sorted by name or when the school has no value.</span></span></th>
     </tr></thead>
     <tbody id="mileBody"></tbody>
   </table></div><div class="fade-cue" id="mileTableFade"></div></div>
@@ -303,16 +329,16 @@ th.sc-type{left:auto}
 
 <div id="discipline" class="panel">
   <div class="summary-cards" id="discCards"></div>
-  <div class="info-note">Exclusionary discipline rate = unique students with at least one suspension or expulsion ÷ all students enrolled at any point in the year. Values marked ≤ are privacy-suppressed upper bounds. Lower is better. Green &lt; 1% · amber 1-2% · red &gt; 2%.</div>
+  <div class="info-note">Exclusionary discipline rate = unique students with at least one suspension or expulsion ÷ all students enrolled at any point in the year. Values marked ≤ are privacy-suppressed upper bounds; averages that include one are marked too. Lower is better. Green &lt; 1% · amber 1-2% · red &gt; 2%.</div>
   <div class="table-outer"><div class="table-wrap" id="discTableWrap"><table id="discTable">
     <thead><tr>
       <th class="sc-name" data-col="name">School <i class="sort-icon"></i></th>
       <th class="sc-type" data-col="type">Type <i class="sort-icon"></i></th>
-      <th style="width:230px" data-col="disc_rate"><span class="tt">Discipline rate<span class="tt-box">Unique students receiving one or more exclusionary actions (short/long suspension, expulsion, emergency expulsion) divided by all students enrolled during the year. Pre-K excluded.<span class="tt-src">Source: OSPI Discipline file (CEDARS).</span></span></span> <i class="sort-icon"></i><span class="th-sub">Suspensions / expulsions</span></th>
-      <th style="width:100px" data-col="enrollment"><span class="tt">Enrollment<span class="tt-box">Total number of students enrolled at the school.<span class="tt-src">Source: OSPI enrollment file, October 1, 2024-25 snapshot.</span></span></span> <i class="sort-icon"></i></th>
-      <th style="width:85px" data-col="frpl_pct">FRPL% <i class="sort-icon"></i><span class="th-sub">Low income</span></th>
-      <th style="width:230px" data-col="ela_prof">ELA prof% <i class="sort-icon"></i></th>
-      <th style="width:50px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort.</span></span></th>
+      <th style="width:170px" data-col="disc_rate"><span class="tt">Discipline rate<span class="tt-box">Unique students receiving one or more exclusionary actions (short/long suspension, expulsion, emergency expulsion) divided by all students enrolled during the year. Pre-K excluded.<span class="tt-src">Source: OSPI Discipline file (CEDARS).</span></span></span> <i class="sort-icon"></i><span class="th-sub">Suspensions / expulsions</span></th>
+      <th style="width:100px" data-col="enrollment"><span class="tt">Enrollment<span class="tt-box">Total number of students enrolled at the school.<span class="tt-src">Source: OSPI enrollment file, October 1 snapshot.</span></span></span> <i class="sort-icon"></i></th>
+      <th style="width:80px" data-col="frpl_pct">FRPL% <i class="sort-icon"></i><span class="th-sub">Low income</span></th>
+      <th style="width:150px" data-col="ela_prof">ELA prof% <i class="sort-icon"></i></th>
+      <th style="width:50px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort. Blank when sorted by name or when the school has no value.</span></span></th>
     </tr></thead>
     <tbody id="discBody"></tbody>
   </table></div><div class="fade-cue" id="discTableFade"></div></div>
@@ -323,16 +349,16 @@ th.sc-type{left:auto}
     <thead><tr>
       <th class="sc-name" data-col="name">School <i class="sort-icon"></i></th>
       <th class="sc-type" data-col="type">Type <i class="sort-icon"></i></th>
-      <th style="width:100px" data-col="enrollment"><span class="tt">Enrollment<span class="tt-box">Total number of students enrolled at the school.<span class="tt-src">Source: OSPI enrollment file, October 1, 2024-25 snapshot.</span></span></span> <i class="sort-icon"></i></th>
-      <th style="width:85px" data-col="frpl_pct">FRPL% <i class="sort-icon"></i><span class="th-sub">Low income</span></th>
-      <th style="width:90px" data-col="asian_pct">Asian% <i class="sort-icon"></i></th>
-      <th style="width:90px" data-col="white_pct">White% <i class="sort-icon"></i></th>
-      <th style="width:95px" data-col="hispanic_pct">Hispanic% <i class="sort-icon"></i></th>
-      <th style="width:90px" data-col="black_pct">Black% <i class="sort-icon"></i></th>
-      <th style="width:90px" data-col="ell_pct">ELL% <i class="sort-icon"></i><span class="th-sub">English Learners</span></th>
-      <th style="width:90px" data-col="sped_pct">SpEd% <i class="sort-icon"></i><span class="th-sub">Special Education</span></th>
-      <th style="width:85px" data-col="hc_pct">HC% <i class="sort-icon"></i><span class="th-sub">Highly Capable</span></th>
-      <th style="width:50px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort.</span></span></th>
+      <th style="width:95px" data-col="enrollment"><span class="tt">Enrollment<span class="tt-box">Total number of students enrolled at the school.<span class="tt-src">Source: OSPI enrollment file, October 1 snapshot.</span></span></span> <i class="sort-icon"></i></th>
+      <th style="width:76px" data-col="frpl_pct">FRPL% <i class="sort-icon"></i><span class="th-sub">Low income</span></th>
+      <th style="width:76px" data-col="asian_pct">Asian% <i class="sort-icon"></i></th>
+      <th style="width:76px" data-col="white_pct">White% <i class="sort-icon"></i></th>
+      <th style="width:92px" data-col="hispanic_pct">Hispanic% <i class="sort-icon"></i></th>
+      <th style="width:76px" data-col="black_pct">Black% <i class="sort-icon"></i></th>
+      <th style="width:76px" data-col="ell_pct">ELL% <i class="sort-icon"></i><span class="th-sub">English Learners</span></th>
+      <th style="width:78px" data-col="sped_pct">SpEd% <i class="sort-icon"></i><span class="th-sub">Special Education</span></th>
+      <th style="width:76px" data-col="hc_pct">HC% <i class="sort-icon"></i><span class="th-sub">Highly Capable</span></th>
+      <th style="width:50px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort. Blank when sorted by name or when the school has no value.</span></span></th>
     </tr></thead>
     <tbody id="demBody"></tbody>
   </table></div><div class="fade-cue" id="demTableFade"></div></div>
@@ -386,14 +412,14 @@ th.sc-type{left:auto}
       <th style="min-width:190px" data-col="avgProf"><span class="tt" id="chainScoreHeader">ELA prof%<span class="tt-box">Proficiency at each step of the pathway, shown Elem → MS → HS. The arrow compares HS vs. Elem. Sorting ranks by the average proficiency across Elem, MS &amp; HS.<span class="tt-src">Sources: SBA grades 3-8 &amp; 10; WCAS grades 5, 8, 11.</span></span></span> <i class="sort-icon"></i><span class="th-sub">Elem → MS → HS</span></th>
       <th style="min-width:150px" data-col="avgFrpl"><span class="tt">FRPL%<span class="tt-box">Low-income share at each school in the pathway, Elem · MS · HS. Sorting ranks by the average across all three.<span class="tt-src">Source: OSPI enrollment, Oct 1 snapshot.</span></span></span> <i class="sort-icon"></i><span class="th-sub">Elem · MS · HS</span></th>
       <th style="min-width:118px" data-col="grad"><span class="tt">Grad 4yr%<span class="tt-box">Four-year graduation rate at the pathway's high school, the end point of the journey.<span class="tt-src">Source: OSPI Graduation file, Four-Year cohort.</span></span></span> <i class="sort-icon"></i><span class="th-sub">at high school</span></th>
-      <th style="width:54px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort.</span></span></th>
+      <th style="width:54px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort. Blank when sorted by name or when the school has no value.</span></span></th>
     </tr></thead>
     <tbody id="chainBody"></tbody>
   </table></div><div class="fade-cue" id="chainTableFade"></div></div>
 </div>
 
 <div id="leaderboard" class="panel">
-  <div class="info-note"><strong>State Leaderboard</strong>: rankings across every district in WASchoolLens, not just one. Pick a metric, a grade level, and see who comes out on top statewide, and who has the furthest to go. <em>Schools under 100 students, hybrid schools spanning multiple grade bands (K-8, 6-12, K-12), and institutional/special-ed/reengagement programs are excluded so rankings compare like with like. Choice and magnet programs (STEM schools, international schools, skill centers) are included and marked with a badge.</em></div>
+  <div class="info-note"><strong>Leaderboard</strong>: rankings across the <span class="district-count"></span> districts in WASchoolLens, not the whole state. Pick a metric and a grade level to see who comes out on top, and who has the furthest to go. <em>Test scores where fewer than 80% of expected students took the test are left out. Schools under 100 students, hybrid schools spanning multiple grade bands (K-8, 6-12, K-12), and institutional/special-ed/reengagement programs are excluded so rankings compare like with like. Choice and magnet programs (STEM schools, international schools, skill centers) are included and marked with a badge.</em></div>
   <div style="display:flex;gap:12px;margin-bottom:14px;align-items:flex-end;flex-wrap:wrap">
     <div class="ctrl-group">
       <div class="ctrl-label">Metric</div>
@@ -428,20 +454,20 @@ th.sc-type{left:auto}
       </select>
     </div>
   </div>
-  <div id="lbLoading" style="padding:30px;text-align:center;color:#6b6b67;font-size:13px">Loading schools from all 12 districts&hellip;</div>
+  <div id="lbLoading" style="padding:30px;text-align:center;color:#6b6b67;font-size:13px">Loading&hellip;</div>
   <div id="lbContent" style="display:none">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+    <div class="lb-grid">
       <div>
-        <div class="lb-heading lb-heading-top" id="lbTopHeading">🥇 Top 5 statewide</div>
+        <div class="lb-heading lb-heading-top" id="lbTopHeading">🥇 Top 5</div>
         <div class="table-outer"><div class="table-wrap"><table class="lb-table">
-          <thead><tr><th style="width:34px">#</th><th>School</th><th>District</th><th style="width:70px">Value</th><th style="width:70px">Enroll.</th></tr></thead>
+          <thead><tr><th style="width:34px">#</th><th>School</th><th>District</th><th style="width:92px">Value</th><th style="width:70px">Enroll.</th></tr></thead>
           <tbody id="lbTopBody"></tbody>
         </table></div></div>
       </div>
       <div>
-        <div class="lb-heading lb-heading-bottom" id="lbBottomHeading">📉 Bottom 5 statewide</div>
+        <div class="lb-heading lb-heading-bottom" id="lbBottomHeading">📉 Bottom 5</div>
         <div class="table-outer"><div class="table-wrap"><table class="lb-table">
-          <thead><tr><th style="width:34px">#</th><th>School</th><th>District</th><th style="width:70px">Value</th><th style="width:70px">Enroll.</th></tr></thead>
+          <thead><tr><th style="width:34px">#</th><th>School</th><th>District</th><th style="width:92px">Value</th><th style="width:70px">Enroll.</th></tr></thead>
           <tbody id="lbBottomBody"></tbody>
         </table></div></div>
       </div>
@@ -453,7 +479,7 @@ th.sc-type{left:auto}
 
 <div class="footer" id="footer" style="display:none">
   <strong>WASchoolLens</strong> is an independent dashboard created by a parent to help families, teachers, and administrators compare schools more clearly. Not affiliated with OSPI or any school district.<br>
-  Data: <a href="https://ospi.k12.wa.us/data-reporting/data-portal" target="_blank" rel="noopener">OSPI Washington State Report Card</a> (data.wa.gov), <span id="footerYear"></span> school year. Some values are suppressed by OSPI to protect student privacy (N&lt;10 / DAT rules).<br>
+  Data: <a href="https://ospi.k12.wa.us/data-reporting/data-portal" target="_blank" rel="noopener">OSPI Washington State Report Card</a> (data.wa.gov), <span id="footerYear"></span>. Some values are suppressed by OSPI to protect student privacy (N&lt;10 / DAT rules).<br>
   Feeder patterns reflect district-published typical pathways and may change with boundary adjustments.<br>
   &copy; 2026 Priyank A Deshmukh. All rights reserved. &middot; <a href="contact.html">Feedback / Contact</a>
 </div>
@@ -469,7 +495,7 @@ th.sc-type{left:auto}
 
 <script>
 const TYPE_COLORS={Elementary:'#378ADD',Middle:'#1D9E75',High:'#D85A30'};
-let DATA=[],CHAINS=[],META={};
+let DATA=[],CHAINS=[],INDEX=null,currentYear='';
 let sortCol=null,sortDir=1,currentType='all',highlightTerm='',activePanel='scores';
 
 /* ---------- formatting helpers ---------- */
@@ -485,53 +511,123 @@ function altBadge(r){
   return'<span class="tt alt-badge '+cls+'">'+label+'<span class="tt-box">'+desc+'</span></span>';
 }
 function primaryBand(types){if(!types)return'Elementary';if(types.includes('High'))return'High';if(types.includes('Middle'))return'Middle';return'Elementary'}
-function bar(val,color){if(val==null)return'<span style="color:#999">-</span>';const w=Math.round(val*100);return'<div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:'+w+'%;background:'+color+'"></div></div><span class="bar-val">'+(val*100).toFixed(1)+'%</span></div>'}
-function sgpBar(val){if(val==null)return'<span style="color:#999">-</span>';const c=val>=55?'#1D9E75':val>=45?'#378ADD':'#D85A30';return'<div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:'+Math.round(val)+'%;background:'+c+'"></div></div><span class="bar-val">'+val+'</span></div>'}
-function discBar(val,suppressed){if(val==null)return'<span style="color:#999">-</span>';const c=val>=0.02?'#E24B4A':val>=0.01?'#EF9F27':'#1D9E75';const w=Math.min(100,Math.round((val/0.05)*100));const lbl=(suppressed?'≤':'')+(val*100).toFixed(2)+'%';return'<div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:'+w+'%;background:'+c+'"></div></div><span class="bar-val">'+lbl+'</span></div>'}
+const SIGNS={'<':'≤','>':'≥','~':'≈'};
+const NONE='<span style="color:#999">-</span>';
+function sign(r,key){return SIGNS[r.caps&&r.caps[key]]||''}
+function marks(r,key){
+  let h='';
+  const low=r.low_tested&&r.low_tested[key],years=r.years&&r.years[key];
+  if(low!=null)h+='<span class="tt mark">⚠<span class="tt-box">Only '+(low*100).toFixed(0)+'% of expected students took this test'+(isAverage()?' (average over the years shown)':'')+', so the score may not represent the whole school.</span></span>';
+  if(years)h+='<span class="tt mark mark-years">'+years+'y<span class="tt-box">Average of only '+years+' of the 3 years. The other years have no published value for this school.</span></span>';
+  return h;
+}
+function barHtml(width,color,label){return'<div class="bar-wrap"><div class="bar-bg"><div class="bar-fill" style="width:'+width+'%;background:'+color+'"></div></div><span class="bar-val">'+label+'</span></div>'}
+function bar(r,key,color){const v=r[key];return v==null?NONE:barHtml(Math.round(v*100),color,sign(r,key)+pct(v)+marks(r,key))}
+function sgpBar(r,key){const v=r[key];return v==null?NONE:barHtml(Math.round(v),v>=55?'#1D9E75':v>=45?'#378ADD':'#D85A30',v+marks(r,key))}
+function discBar(r){const v=r.disc_rate;return v==null?NONE:barHtml(Math.min(100,Math.round((v/0.05)*100)),v>=0.02?'#E24B4A':v>=0.01?'#EF9F27':'#1D9E75',sign(r,'disc_rate')+pct(v,2)+marks(r,'disc_rate'))}
+function rowsOr(html,tableId){return html||'<tr><td class="empty-row" colspan="'+(document.querySelectorAll('#'+tableId+' th').length-hiddenCols(tableId).length)+'">No published data for this selection</td></tr>'}
 function shortName(n){return n.length>24?n.substring(0,22)+'…':n}
-function rankCell(i){return'<td class="rank-cell">'+(i+1)+'</td>'}
+function rankCell(r,i){return'<td class="rank-cell">'+(typeof r[sortCol]==='number'?i+1:'')+'</td>'}
+const SUBJECTS={ela:'ELA',math:'Math'};
+function rankSubject(){return document.getElementById('rankBy').value}
+// Sort by the clicked column, or by the tab's default until one is clicked.
+function sortTable(tableId,data,defaultCol,defaultDir){
+  if(!sortCol){sortCol=defaultCol;sortDir=defaultDir}
+  document.querySelectorAll('#'+tableId+' th').forEach(th=>{
+    th.classList.toggle('asc',th.dataset.col===sortCol&&sortDir===1);
+    th.classList.toggle('desc',th.dataset.col===sortCol&&sortDir===-1);
+  });
+  return sortData(data,sortCol,sortDir);
+}
 function card(l,v,s){return'<div class="scard"><div class="scard-label">'+l+'</div><div class="scard-val">'+v+'</div><div class="scard-sub">'+s+'</div></div>'}
 function filtered(){return currentType==='all'?DATA:DATA.filter(r=>r.types&&r.types.includes(currentType))}
 function isHL(name){return highlightTerm&&name.toLowerCase().includes(highlightTerm.toLowerCase())}
 function avg(arr,key){const v=arr.filter(r=>r[key]!=null);return v.length?v.reduce((s,r)=>s+r[key],0)/v.length:null}
 function sortData(data,col,dir){return[...data].sort((a,b)=>{let va=a[col],vb=b[col];if(va==null&&vb==null)return 0;if(va==null)return 1;if(vb==null)return-1;if(typeof va==='string')return dir*va.localeCompare(vb);return dir*(va-vb)})}
-function setupSort(tableId,renderFn){document.querySelectorAll('#'+tableId+' th[data-col]').forEach(th=>{th.addEventListener('click',e=>{if(e.target.closest('.tt-box'))return;const col=th.dataset.col;if(sortCol===col)sortDir=-sortDir;else{sortCol=col;sortDir=-1}document.querySelectorAll('#'+tableId+' th').forEach(x=>x.classList.remove('asc','desc'));th.classList.add(sortDir===1?'asc':'desc');renderFn()})})}
+function setupSort(tableId,renderFn){document.querySelectorAll('#'+tableId+' th[data-col]').forEach(th=>{th.addEventListener('click',e=>{if(e.target.closest('.tt-box'))return;const col=th.dataset.col;if(sortCol===col)sortDir=-sortDir;else{sortCol=col;sortDir=-1}renderFn()})})}
+
+/* ---------- show / hide columns ---------- */
+const COL_TABLES=['scoreTable','growthTable','mileTable','discTable','demTable','chainTable'];
+const DEFAULT_HIDDEN={scoreTable:['sci_prof','enrollment'],discTable:['enrollment']};
+const COL_STORE='waschoollens.hiddenCols';
+let colChoice={};
+try{colChoice=JSON.parse(localStorage.getItem(COL_STORE))||{}}catch(e){/* storage unavailable: use defaults */}
+function hiddenCols(tableId){return colChoice[tableId]||DEFAULT_HIDDEN[tableId]||[]}
+function applyHiddenCols(){
+  const rules=[];
+  COL_TABLES.forEach(id=>document.querySelectorAll('#'+id+' th').forEach((th,i)=>{
+    if(hiddenCols(id).includes(th.dataset.col))rules.push('#'+id+' tr>:nth-child('+(i+1)+'){display:none}');
+  }));
+  document.getElementById('hiddenCols').textContent=rules.join('\n');
+}
+function columnLabel(th){
+  const copy=th.cloneNode(true);
+  copy.querySelectorAll('.tt-box,.sort-icon,.th-sub').forEach(x=>x.remove());
+  return copy.textContent.trim();
+}
+function setupColumnMenus(){
+  COL_TABLES.forEach(id=>{
+    const menu=document.createElement('details');
+    menu.className='col-menu';
+    menu.innerHTML='<summary>Columns ▾</summary><div class="col-list"></div>';
+    const list=menu.lastChild;
+    menu.addEventListener('toggle',()=>{
+      if(!menu.open)return;
+      // The first column names the row, so it always stays.
+      list.innerHTML=[...document.querySelectorAll('#'+id+' th[data-col]')].slice(1).map(th=>
+        '<label><input type="checkbox" value="'+th.dataset.col+'"'+(hiddenCols(id).includes(th.dataset.col)?'':' checked')+'>'+columnLabel(th)+'</label>').join('');
+    });
+    list.addEventListener('change',()=>{
+      colChoice[id]=[...list.querySelectorAll('input:not(:checked)')].map(x=>x.value);
+      try{localStorage.setItem(COL_STORE,JSON.stringify(colChoice))}catch(e){/* not saved */}
+      if(colChoice[id].includes(sortCol))sortCol=null; // back to the default order
+      applyHiddenCols();
+      RENDERS[activePanel]();
+      window.refreshTableScrollUI();
+    });
+    document.getElementById(id).closest('.table-outer').before(menu);
+  });
+  document.addEventListener('click',e=>document.querySelectorAll('.col-menu[open]').forEach(m=>{if(!m.contains(e.target))m.open=false}));
+  applyHiddenCols();
+}
 
 /* ---------- tab renderers ---------- */
 function renderScores(){
-  let d=sortData(filtered(),sortCol||'ela_prof',sortCol?sortDir:-1);
-  const withELA=filtered().filter(r=>r.ela_prof!=null);
+  const subj=rankSubject(),key=subj+'_prof',label=SUBJECTS[subj];
+  let d=sortTable('scoreTable',filtered(),key,-1);
+  const scored=filtered().filter(r=>r[key]!=null);
   const a=avg(filtered(),'ela_prof'),am=avg(filtered(),'math_prof');
-  const top=[...withELA].sort((x,y)=>y.ela_prof-x.ela_prof)[0];
-  const bot=[...withELA].sort((x,y)=>x.ela_prof-y.ela_prof)[0];
+  const top=[...scored].sort((x,y)=>y[key]-x[key])[0];
+  const bot=[...scored].sort((x,y)=>x[key]-y[key])[0];
   document.getElementById('scoreCards').innerHTML=
     card('Avg ELA proficiency',a!=null?(a*100).toFixed(1)+'%':'-',filtered().length+' schools')+
-    card('Avg Math proficiency',am!=null?(am*100).toFixed(1)+'%':'-',withELA.length+' with scores')+
-    card('Top ELA school',top?(top.ela_prof*100).toFixed(0)+'%':'-',top?shortName(top.name):'')+
-    card('Lowest ELA school',bot?(bot.ela_prof*100).toFixed(0)+'%':'-',bot?shortName(bot.name):'');
-  document.getElementById('scoreBody').innerHTML=d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+bar(r.ela_prof,'#378ADD')+'</td><td>'+bar(r.math_prof,'#1D9E75')+'</td><td>'+bar(r.sci_prof,'#D85A30')+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(i)+'</tr>').join('');
+    card('Avg Math proficiency',am!=null?(am*100).toFixed(1)+'%':'-',filtered().filter(r=>r.math_prof!=null).length+' with scores')+
+    card('Top '+label+' school',top?(top[key]*100).toFixed(0)+'%':'-',top?shortName(top.name):'')+
+    card('Lowest '+label+' school',bot?(bot[key]*100).toFixed(0)+'%':'-',bot?shortName(bot.name):'');
+  document.getElementById('scoreBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+bar(r,'ela_prof','#378ADD')+'</td><td>'+bar(r,'math_prof','#1D9E75')+'</td><td>'+bar(r,'sci_prof','#D85A30')+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(r,i)+'</tr>').join(''),'scoreTable');
 }
 function renderGrowth(){
   let d=filtered().filter(r=>r.ela_sgp!=null||r.math_sgp!=null);
-  d=sortData(d,sortCol||'ela_sgp',sortCol?sortDir:-1);
-  const withSGP=filtered().filter(r=>r.ela_sgp!=null);
-  const aE=avg(withSGP,'ela_sgp'),aM=avg(withSGP,'math_sgp');
-  const top=[...withSGP].sort((x,y)=>y.ela_sgp-x.ela_sgp)[0];
-  const stars=withSGP.filter(r=>r.ela_sgp>=60&&r.ela_prof!=null&&r.ela_prof<0.75);
+  const subj=rankSubject(),key=subj+'_sgp',label=SUBJECTS[subj];
+  d=sortTable('growthTable',d,key,-1);
+  const withSGP=filtered().filter(r=>r[key]!=null);
+  const aE=avg(filtered(),'ela_sgp'),aM=avg(filtered(),'math_sgp');
+  const top=[...withSGP].sort((x,y)=>y[key]-x[key])[0];
+  const stars=withSGP.filter(r=>r[key]>=60&&r[subj+'_prof']!=null&&r[subj+'_prof']<0.75);
   document.getElementById('growthCards').innerHTML=
     card('Avg ELA SGP',aE!=null?aE.toFixed(1):'-','50 = typical')+
     card('Avg Math SGP',aM!=null?aM.toFixed(1):'-','50 = typical')+
-    card('Top ELA growth',top?top.ela_sgp:'-',top?shortName(top.name):'')+
-    card('High growth, lower prof',stars.length,'SGP≥60, ELA prof <75%');
-  document.getElementById('growthBody').innerHTML=d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+sgpBar(r.ela_sgp)+'</td><td>'+sgpBar(r.math_sgp)+'</td><td>'+bar(r.ela_prof,'#378ADD')+'</td><td>'+bar(r.math_prof,'#1D9E75')+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(i)+'</tr>').join('');
+    card('Top '+label+' growth',top?top[key]:'-',top?shortName(top.name):'')+
+    card('High growth, lower prof',stars.length,'SGP≥60, '+label+' prof <75%');
+  document.getElementById('growthBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+sgpBar(r,'ela_sgp')+'</td><td>'+sgpBar(r,'math_sgp')+'</td><td>'+bar(r,'ela_prof','#378ADD')+'</td><td>'+bar(r,'math_prof','#1D9E75')+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(r,i)+'</tr>').join(''),'growthTable');
 }
 function renderMilestones(){
-  let d=sortData(filtered(),sortCol||'name',sortCol?sortDir:1);
-  document.getElementById('mileBody').innerHTML=d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+bar(r.kg_ready_pct,'#7C5CD6')+'</td><td>'+bar(r.attendance_pct,'#17629e')+'</td><td>'+bar(r.ninth_on_track_pct,'#1D9E75')+'</td><td>'+bar(r.dual_credit_pct,'#D85A30')+'</td><td>'+bar(r.grad_4yr,'#0f6e56')+'</td><td>'+pct(r.frpl_pct)+'</td>'+rankCell(i)+'</tr>').join('');
+  let d=sortTable('mileTable',filtered(),'name',1);
+  document.getElementById('mileBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+bar(r,'kg_ready_pct','#7C5CD6')+'</td><td>'+bar(r,'attendance_pct','#17629e')+'</td><td>'+bar(r,'ninth_on_track_pct','#1D9E75')+'</td><td>'+bar(r,'dual_credit_pct','#D85A30')+'</td><td>'+bar(r,'grad_4yr','#0f6e56')+'</td><td>'+pct(r.frpl_pct)+'</td>'+rankCell(r,i)+'</tr>').join(''),'mileTable');
 }
 function renderDiscipline(){
   let d=filtered().filter(r=>r.disc_rate!=null);
-  d=sortData(d,sortCol||'disc_rate',sortCol?sortDir:1);
+  d=sortTable('discTable',d,'disc_rate',1);
   const withD=filtered().filter(r=>r.disc_rate!=null);
   const a=avg(withD,'disc_rate');
   const top=[...withD].sort((x,y)=>y.disc_rate-x.disc_rate)[0];
@@ -540,11 +636,11 @@ function renderDiscipline(){
     card('Highest rate',top?(top.disc_rate*100).toFixed(2)+'%':'-',top?shortName(top.name):'')+
     card('Under 1%',withD.filter(r=>r.disc_rate<0.01).length,'schools')+
     card('Over 2%',withD.filter(r=>r.disc_rate>=0.02).length,'schools');
-  document.getElementById('discBody').innerHTML=d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+discBar(r.disc_rate,r.disc_suppressed)+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+bar(r.ela_prof,'#378ADD')+'</td>'+rankCell(i)+'</tr>').join('');
+  document.getElementById('discBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+discBar(r)+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+bar(r,'ela_prof','#378ADD')+'</td>'+rankCell(r,i)+'</tr>').join(''),'discTable');
 }
 function renderDemographics(){
-  let d=sortData(filtered(),sortCol||'frpl_pct',sortCol?sortDir:-1);
-  document.getElementById('demBody').innerHTML=d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.asian_pct)+'</td><td>'+pct(r.white_pct)+'</td><td>'+pct(r.hispanic_pct)+'</td><td>'+pct(r.black_pct)+'</td><td>'+pct(r.ell_pct)+'</td><td>'+pct(r.sped_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(i)+'</tr>').join('');
+  let d=sortTable('demTable',filtered(),'frpl_pct',-1);
+  document.getElementById('demBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.asian_pct)+'</td><td>'+pct(r.white_pct)+'</td><td>'+pct(r.hispanic_pct)+'</td><td>'+pct(r.black_pct)+'</td><td>'+pct(r.ell_pct)+'</td><td>'+pct(r.sped_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(r,i)+'</tr>').join(''),'demTable');
 }
 
 /* ---------- scatter (pure canvas) ---------- */
@@ -644,6 +740,7 @@ function chainRows(){
         elem:c.elem,ms:c.ms,hs:c.hs,
         kg:e.kg_ready_pct??null,
         eV:e[key]??null,mV:m[key]??null,hV:h[key]??null,
+        steps:[e,m,h],key,gradRec:h,
         avgProf,avgFrpl,
         frplE:e.frpl_pct??null,frplM:m.frpl_pct??null,frplH:h.frpl_pct??null,
         grad:h.grad_4yr??null,
@@ -657,52 +754,50 @@ function trajArrow(eV,hV){
   if(diff<-3)return'<span class="traj traj-down" title="HS is '+(-diff).toFixed(0)+' pts below Elem">↘</span>';
   return'<span class="traj traj-flat" title="Roughly flat across the pathway">→</span>';
 }
-function fmtChainScores(eV,mV,hV){
-  const f=v=>v==null?'-':(v*100).toFixed(0)+'%';
-  return'<span class="chain-cell">'+f(eV)+'<span class="chain-arrow">→</span>'+f(mV)+'<span class="chain-arrow">→</span>'+f(hV)+'</span>'+trajArrow(eV,hV);
+function fmtChainScores(r){
+  const f=s=>s[r.key]==null?'-':sign(s,r.key)+pct(s[r.key],0)+marks(s,r.key);
+  return'<span class="chain-cell">'+r.steps.map(f).join('<span class="chain-arrow">→</span>')+'</span>'+trajArrow(r.eV,r.hV);
 }
 function renderPathways(){
   const subj=document.getElementById('chainMetric').value;
   const label={ela:'ELA prof%',math:'Math prof%',sci:'Science prof%'}[subj];
   document.getElementById('chainScoreHeader').childNodes[0].nodeValue=label;
   let rows=chainRows();
-  const col=sortCol&&['chain','kg','avgProf','avgFrpl','grad'].includes(sortCol)?sortCol:'avgProf';
-  rows=sortData(rows,col,sortCol?sortDir:-1);
-  document.getElementById('chainBody').innerHTML=rows.map((r,i)=>{
+  rows=sortTable('chainTable',rows,'avgProf',-1);
+  document.getElementById('chainBody').innerHTML=rowsOr(rows.map((r,i)=>{
     const hl=isHL(r.elem)||isHL(r.ms)||isHL(r.hs);
-    return'<tr class="'+(hl?'highlighted':'')+'"><td title="'+r.fullChain+'">'+r.chain+'</td><td>'+(r.kg==null?'<span style="color:#999">-</span>':pct(r.kg,0))+'</td><td>'+fmtChainScores(r.eV,r.mV,r.hV)+'</td><td><span class="mini">'+pct(r.frplE,0)+' · '+pct(r.frplM,0)+' · '+pct(r.frplH,0)+'</span></td><td>'+(r.grad==null?'<span style="color:#999">-</span>':pct(r.grad))+'</td>'+rankCell(i)+'</tr>';
-  }).join('');
+    return'<tr class="'+(hl?'highlighted':'')+'"><td title="'+r.fullChain+'">'+r.chain+'</td><td>'+(r.kg==null?'<span style="color:#999">-</span>':pct(r.kg,0))+'</td><td>'+fmtChainScores(r)+'</td><td><span class="mini">'+pct(r.frplE,0)+' · '+pct(r.frplM,0)+' · '+pct(r.frplH,0)+'</span></td><td>'+(r.grad==null?'<span style="color:#999">-</span>':sign(r.gradRec,'grad_4yr')+pct(r.grad)+marks(r.gradRec,'grad_4yr'))+'</td>'+rankCell(r,i)+'</tr>';
+  }).join(''),'chainTable');
 }
 
-/* ---------- state leaderboard ---------- */
+/* ---------- leaderboard ---------- */
 const LB_MIN_ENROLLMENT=100;
-let ALL_SCHOOLS=null; // cached flattened list across every district, loaded lazily
+const ALL_SCHOOLS={}; // per data year: promise of every district's schools, loaded lazily
 
-async function loadAllSchoolsForLeaderboard(){
-  const idxRes=await fetch('data/districts.json');
-  const idx=await idxRes.json();
-  const all=[];
-  for(const d of idx.districts){
-    try{
-      const res=await fetch('data/'+d.slug+'.json');
-      if(!res.ok)continue;
-      const payload=await res.json();
-      (payload.schools||[]).forEach(s=>all.push(Object.assign({},s,{district_name:payload.district})));
-    }catch(e){/* skip a district that fails to load rather than blocking the whole leaderboard */}
+function loadAllSchools(year){
+  if(!ALL_SCHOOLS[year]){
+    ALL_SCHOOLS[year]=Promise.all(INDEX.districts.map(async d=>{
+      const payload=await fetchJson('data/'+year+'/'+d.slug+'.json');
+      return payload.schools.map(s=>Object.assign({},s,{district_name:payload.district}));
+    })).then(lists=>lists.flat());
+    ALL_SCHOOLS[year].catch(()=>{delete ALL_SCHOOLS[year]});
   }
-  return all;
+  return ALL_SCHOOLS[year];
 }
 
 function lbRow(r,i,metricKey){
-  return'<tr><td class="lb-rank">'+(i+1)+'</td><td class="lb-name"><span class="lb-name-text" title="'+r.name+'">'+r.name+'</span>'+altBadge(r)+'</td><td class="lb-dist" title="'+r.district_name+'">'+r.district_name+'</td><td>'+pct(r[metricKey])+'</td><td>'+r.enrollment+'</td></tr>';
+  return'<tr><td class="lb-rank">'+(i+1)+'</td><td class="lb-name"><span class="lb-name-text" title="'+r.name+'">'+r.name+'</span>'+altBadge(r)+'</td><td class="lb-dist" title="'+r.district_name+'">'+r.district_name+'</td><td>'+(metricKey.endsWith('_sgp')?r[metricKey]:sign(r,metricKey)+pct(r[metricKey]))+marks(r,metricKey)+'</td><td>'+r.enrollment+'</td></tr>';
 }
 
 async function renderLeaderboard(){
-  if(!ALL_SCHOOLS){
-    document.getElementById('lbLoading').style.display='';
-    document.getElementById('lbContent').style.display='none';
-    ALL_SCHOOLS=await loadAllSchoolsForLeaderboard();
-  }
+  const year=currentYear,loading=document.getElementById('lbLoading');
+  loading.textContent='Loading schools from all '+INDEX.districts.length+' districts…';
+  loading.style.display='';
+  document.getElementById('lbContent').style.display='none';
+  let schools;
+  try{schools=await loadAllSchools(year)}
+  catch(err){console.error(err);if(year===currentYear)loading.textContent='Couldn\'t load every district. Switch tabs to try again.';return}
+  if(year!==currentYear)return; // another year was picked while loading
   document.getElementById('lbLoading').style.display='none';
   document.getElementById('lbContent').style.display='';
 
@@ -710,31 +805,33 @@ async function renderLeaderboard(){
   const type=document.getElementById('lbType').value;
   const lowerIsBetter=metric==='disc_rate';
   // Institution, Special Education, and Reengagement programs serve a
-  // fundamentally different population/mission and aren't a fair statewide
+  // fundamentally different population/mission and aren't a fair
   // comparison regardless of size. Choice/magnet/STEM/vocational programs
   // (Alternative, Voc-Tech) ARE included once they clear the enrollment bar.
   const LB_EXCLUDED_CODES=new Set(['I','S','R','J','N','X','C','T','Y','Q','Z']);
 
-  let pool=ALL_SCHOOLS.filter(s=>
+  let pool=schools.filter(s=>
     s.type_label===type&&
     s.enrollment>=LB_MIN_ENROLLMENT&&
     !(s.is_alt&&LB_EXCLUDED_CODES.has(s.school_type_code))&&
-    s[metric]!=null
+    s[metric]!=null&&
+    !(s.low_tested&&s.low_tested[metric]!=null) // too few students tested to rank
   );
   pool.sort((a,b)=>lowerIsBetter?(a[metric]-b[metric]):(b[metric]-a[metric]));
 
   const top=pool.slice(0,5);
-  const bottom=pool.slice(-5).reverse();
+  const bottom=pool.slice(5).slice(-5).reverse(); // never repeats the top 5
+  const scope=' of '+pool.length+' schools in '+INDEX.districts.length+' districts';
 
-  document.getElementById('lbTopHeading').textContent=lowerIsBetter?'🥇 Lowest 5 statewide':'🥇 Top 5 statewide';
-  document.getElementById('lbBottomHeading').textContent=lowerIsBetter?'📉 Highest 5 statewide':'📉 Bottom 5 statewide';
+  document.getElementById('lbTopHeading').textContent=lowerIsBetter?'🥇 Lowest 5'+scope:'🥇 Top 5'+scope;
+  document.getElementById('lbBottomHeading').textContent=lowerIsBetter?'📉 Highest 5'+scope:'📉 Bottom 5'+scope;
 
   document.getElementById('lbTopBody').innerHTML=top.length
     ?top.map((r,i)=>lbRow(r,i,metric)).join('')
-    :'<tr><td colspan="5" style="text-align:center;color:#999;padding:16px">No qualifying schools for this level</td></tr>';
+    :'<tr><td colspan="5" style="text-align:center;color:#999;padding:16px">No qualifying schools with published data</td></tr>';
   document.getElementById('lbBottomBody').innerHTML=bottom.length
     ?bottom.map((r,i)=>lbRow(r,i,metric)).join('')
-    :'<tr><td colspan="5" style="text-align:center;color:#999;padding:16px">No qualifying schools for this level</td></tr>';
+    :'<tr><td colspan="5" style="text-align:center;color:#999;padding:16px">No qualifying schools with published data</td></tr>';
 }
 
 /* ---------- wiring ---------- */
@@ -744,7 +841,6 @@ document.querySelectorAll('.tab').forEach(t=>{
     document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
     document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
     t.classList.add('active');activePanel=t.dataset.panel;sortCol=null;sortDir=1;
-    document.querySelectorAll('th').forEach(x=>x.classList.remove('asc','desc'));
     document.getElementById(activePanel).classList.add('active');
     RENDERS[activePanel]();
     if(window.refreshTableScrollUI)window.refreshTableScrollUI();
@@ -752,6 +848,15 @@ document.querySelectorAll('.tab').forEach(t=>{
 });
 document.getElementById('typeFilter').addEventListener('change',e=>{currentType=e.target.value;RENDERS[activePanel]()});
 document.getElementById('searchBox').addEventListener('input',e=>{highlightTerm=e.target.value;RENDERS[activePanel]()});
+document.getElementById('rankBy').addEventListener('change',()=>{
+  const subj=rankSubject();
+  document.getElementById('scatterMetric').value=subj+'_prof';
+  document.getElementById('chainMetric').value=subj;
+  const lb=document.getElementById('lbMetric');
+  lb.value=lb.value.replace(/^(ela|math|sci)_/,subj+'_');
+  sortCol=null;
+  RENDERS[activePanel]();
+});
 document.getElementById('scatterMetric').addEventListener('change',renderScatter);
 document.getElementById('chainMetric').addEventListener('change',renderPathways);
 document.getElementById('lbMetric').addEventListener('change',renderLeaderboard);
@@ -770,28 +875,62 @@ function toggleGlossary(){
 }
 
 /* ---------- data loading ---------- */
-async function loadDistrict(slug){
-  const res=await fetch('data/'+slug+'.json');
-  if(!res.ok)throw new Error('fetch failed');
-  const payload=await res.json();
-  META=payload;DATA=payload.schools;CHAINS=payload.feeder_chains||[];
-  document.getElementById('footerYear').textContent=payload.school_year;
-  const hsSel=document.getElementById('hsFilter');
-  hsSel.innerHTML='<option value="all">All high schools</option>'+
-    [...new Set(CHAINS.map(c=>c.hs))].sort().map(h=>'<option value="'+h+'">'+h+'</option>').join('');
-  sortCol=null;sortDir=1;
+const METRIC_NAMES={ela_prof:'ELA scores',math_prof:'Math scores',sci_prof:'Science scores',ela_sgp:'ELA growth',math_sgp:'Math growth',attendance_pct:'Attendance',ninth_on_track_pct:'9th grade on track',dual_credit_pct:'Dual credit',grad_4yr:'Graduation',kg_ready_pct:'Kindergarten readiness',disc_rate:'Discipline'};
+async function fetchJson(url){
+  const res=await fetch(url);
+  if(!res.ok)throw new Error(url+': HTTP '+res.status);
+  return res.json();
+}
+function isAverage(){return currentYear===INDEX.average.id}
+function span(years){return years[0]+' to '+years[years.length-1]}
+function yearLabel(){return isAverage()?'3-year average ('+span(INDEX.average.years)+')':currentYear}
+function renderYearNote(){
+  const notes=[];
+  if(isAverage()){
+    notes.push('<strong>3-year average, '+span(INDEX.average.years)+'.</strong> Each year counts equally. A small mark such as "2y" means fewer years were available.');
+    const groups={};
+    Object.entries(INDEX.average.other_windows).forEach(([m,w])=>{(groups[span(w)]=groups[span(w)]||[]).push(METRIC_NAMES[m]||m)});
+    Object.entries(groups).forEach(([w,names])=>notes.push(names.join(', ')+': averaged over '+w+', the latest years OSPI has published.'));
+  }else{
+    const y=INDEX.years.find(x=>x.id===currentYear);
+    notes.push('<strong>'+currentYear+' school year.</strong>');
+    if(y.missing.length)notes.push('Not published for this year: '+y.missing.map(m=>METRIC_NAMES[m]||m).join(', ')+'.');
+    notes.push(...y.notes);
+    if(currentYear!==INDEX.years[0].id)notes.push('K-12 Pathways always use the current feeder patterns.');
+  }
+  notes.push('Scores are the share of <em>tested</em> students; ⚠ marks tests that fewer than 80% of expected students took.');
+  document.getElementById('yearNote').innerHTML=notes.join(' ');
+}
+let loadId=0;
+async function loadData(){
+  const id=++loadId,slug=document.getElementById('districtSel').value,year=document.getElementById('yearSel').value;
+  const payload=await fetchJson('data/'+year+'/'+slug+'.json');
+  if(id!==loadId)return; // a newer selection is loading
+  currentYear=year;DATA=payload.schools;CHAINS=payload.feeder_chains;
+  document.getElementById('footerYear').textContent=yearLabel();
+  document.getElementById('subbar').textContent=
+    INDEX.districts.length+' Washington school districts · '+INDEX.districts.reduce((s,d)=>s+d.school_counts[year],0)+' schools · '+yearLabel()+' · Data: OSPI Washington State Report Card (data.wa.gov)';
+  renderYearNote();
+  const hsSel=document.getElementById('hsFilter'),hs=hsSel.value;
+  const names=[...new Set(CHAINS.map(c=>c.hs))].sort();
+  hsSel.innerHTML='<option value="all">All high schools</option>'+names.map(h=>'<option value="'+h+'">'+h+'</option>').join('');
+  if(names.includes(hs))hsSel.value=hs;
   RENDERS[activePanel]();
+}
+function showLoadError(err){
+  console.error(err);
+  document.getElementById('loading').style.display='none';
+  document.getElementById('errorBox').style.display='';
+}
+function onSelect(){
+  document.getElementById('errorBox').style.display='none';
+  loadData().catch(showLoadError);
 }
 async function init(){
   try{
-    const res=await fetch('data/districts.json');
-    if(!res.ok)throw new Error('fetch failed');
-    const idx=await res.json();
-    const totalSchools=idx.districts.reduce((s,d)=>s+d.school_count,0);
-    const year=idx.districts[0]?.school_year||'2024-25';
-    document.getElementById('subbar').textContent=
-      idx.districts.length+' Washington school districts · '+totalSchools+' schools · '+year+' school year · Data: OSPI Washington State Report Card (data.wa.gov)';
-    const names=idx.districts.map(d=>d.district.replace(/ School District$/,'').replace(/^Seattle Public Schools$/,'Seattle'));
+    INDEX=await fetchJson('data/index.json');
+    document.querySelectorAll('.district-count').forEach(e=>{e.textContent=INDEX.districts.length});
+    const names=INDEX.districts.map(d=>d.district.replace(/ School District$/,'').replace(/^Seattle Public Schools$/,'Seattle'));
     let nameList;
     if(names.length<=6){
       nameList=names.length>1?names.slice(0,-1).join(', ')+' & '+names[names.length-1]:names[0]||'';
@@ -800,19 +939,21 @@ async function init(){
     }
     document.getElementById('waMapTip').innerHTML=
       'Currently mapped: '+nameList+'.<span class="tt-src">Pick one from the dropdown below.</span>';
-    const sel=document.getElementById('districtSel');
-    sel.innerHTML=idx.districts.map(d=>'<option value="'+d.slug+'">'+d.district+'</option>').join('');
-    sel.addEventListener('change',e=>loadDistrict(e.target.value));
-    await loadDistrict(idx.districts[0].slug);
+    const sel=document.getElementById('districtSel'),yearSel=document.getElementById('yearSel');
+    sel.innerHTML=INDEX.districts.map(d=>'<option value="'+d.slug+'">'+d.district+'</option>').join('');
+    yearSel.innerHTML='<option value="'+INDEX.average.id+'">3-year average ('+span(INDEX.average.years)+')</option>'+
+      INDEX.years.map(y=>'<option value="'+y.id+'">'+y.id+'</option>').join('');
+    // Browsers may restore old form values on reload; always start from the average.
+    yearSel.value=INDEX.average.id;
+    sel.addEventListener('change',onSelect);
+    yearSel.addEventListener('change',onSelect);
+    await loadData();
     document.getElementById('loading').style.display='none';
     document.getElementById('app').style.display='';
     document.getElementById('footer').style.display='';
     initAutocomplete();
-  }catch(err){
-    document.getElementById('loading').style.display='none';
-    document.getElementById('errorBox').style.display='';
-    console.error(err);
-  }
+    if(activePanel==='scatter')renderScatter();
+  }catch(err){showLoadError(err)}
 }
 /* ---------- global JS tooltip ---------- */
 (function(){
@@ -1010,6 +1151,7 @@ function initAutocomplete(){
   setInterval(window.refreshTableScrollUI,600);
 })();
 
+setupColumnMenus();
 init();
 </script>
 <div style="position:fixed;bottom:6px;right:8px;opacity:.35;z-index:1000;pointer-events:none;line-height:0">

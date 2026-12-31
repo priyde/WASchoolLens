@@ -1,0 +1,19 @@
+{
+"district":"Mercer Island School District",
+"slug":"misd",
+"year":"2018-19",
+"schools":[
+{"school_code":3162,"name":"Island Park Elementary","is_alt":false,"school_type_code":null,"school_type_desc":null,"enrollment":399,"frpl_pct":0.01,"asian_pct":0.2005,"white_pct":0.5965,"hispanic_pct":0.0627,"black_pct":0.0075,"multirace_pct":0.1328,"ell_pct":0.0727,"sped_pct":0.1028,"hc_pct":0.0702,"types":["Elementary"],"type_label":"Elementary","ela_prof":0.8724,"math_prof":0.8267,"sci_prof":0.843,"ela_sgp":53.0,"math_sgp":50.0,"attendance_pct":0.9708,"kg_ready_pct":0.8364,"disc_rate":0.0072,"caps":{"disc_rate":"<"}},
+{"school_code":3219,"name":"Islander Middle School","is_alt":false,"school_type_code":null,"school_type_desc":null,"enrollment":1136,"frpl_pct":0.0502,"asian_pct":0.2165,"white_pct":0.6224,"hispanic_pct":0.0458,"black_pct":0.007,"multirace_pct":0.1065,"ell_pct":0.0167,"sped_pct":0.1118,"hc_pct":0.1734,"types":["Middle"],"type_label":"Middle","ela_prof":0.8422,"math_prof":0.8148,"sci_prof":0.7769,"ela_sgp":50.0,"math_sgp":64.0,"attendance_pct":0.9618,"disc_rate":0.0026,"caps":{"disc_rate":"<"}},
+{"school_code":2981,"name":"Lakeridge Elementary School","is_alt":false,"school_type_code":null,"school_type_desc":null,"enrollment":463,"frpl_pct":0.0065,"asian_pct":0.2073,"white_pct":0.6112,"hispanic_pct":0.0367,"black_pct":0.0022,"multirace_pct":0.1425,"ell_pct":0.067,"sped_pct":0.0648,"hc_pct":0.2052,"types":["Elementary"],"type_label":"Elementary","ela_prof":0.8901,"math_prof":0.8693,"sci_prof":0.8977,"ela_sgp":53.0,"math_sgp":47.0,"attendance_pct":0.9699,"kg_ready_pct":0.5918,"disc_rate":0.0064,"caps":{"disc_rate":"<"}},
+{"school_code":3029,"name":"Mercer Island High School","is_alt":false,"school_type_code":null,"school_type_desc":null,"enrollment":1553,"frpl_pct":0.0412,"asian_pct":0.1951,"white_pct":0.6806,"hispanic_pct":0.0373,"black_pct":0.0122,"multirace_pct":0.0708,"ell_pct":0.0122,"sped_pct":0.0805,"hc_pct":0.2054,"types":["High"],"type_label":"High","ela_prof":0.9851,"math_prof":0.8958,"sci_prof":0.8485,"ninth_on_track_pct":0.9435,"attendance_pct":0.8665,"dual_credit_pct":0.7159,"grad_4yr":0.9294,"disc_rate":0.0189,"low_tested":{"sci_prof":0.7374}},
+{"school_code":5447,"name":"Northwood Elementary School","is_alt":false,"school_type_code":null,"school_type_desc":null,"enrollment":492,"frpl_pct":0.0732,"asian_pct":0.2744,"white_pct":0.5427,"hispanic_pct":0.061,"black_pct":0.0122,"multirace_pct":0.1098,"ell_pct":0.0996,"sped_pct":0.2276,"hc_pct":0.0325,"types":["Elementary"],"type_label":"Elementary","ela_prof":0.7807,"math_prof":0.7688,"sci_prof":0.87,"ela_sgp":55.0,"math_sgp":62.0,"attendance_pct":0.9773,"kg_ready_pct":0.6984,"disc_rate":0.0067,"caps":{"disc_rate":"<"}},
+{"school_code":3433,"name":"West Mercer Elementary","is_alt":false,"school_type_code":null,"school_type_desc":null,"enrollment":481,"frpl_pct":0.052,"asian_pct":0.2931,"white_pct":0.4782,"hispanic_pct":0.0728,"black_pct":0.0104,"multirace_pct":0.1455,"ell_pct":0.0603,"sped_pct":0.1164,"hc_pct":0.1642,"types":["Elementary"],"type_label":"Elementary","ela_prof":0.8938,"math_prof":0.8066,"sci_prof":0.8333,"ela_sgp":58.0,"math_sgp":62.0,"attendance_pct":0.9652,"kg_ready_pct":0.5676,"disc_rate":0.0059,"caps":{"disc_rate":"<"}}
+],
+"feeder_chains":[
+{"elem_code":3162,"elem":"Island Park Elementary","ms_code":3219,"ms":"Islander Middle School","hs_code":3029,"hs":"Mercer Island High School","note":null},
+{"elem_code":2981,"elem":"Lakeridge Elementary School","ms_code":3219,"ms":"Islander Middle School","hs_code":3029,"hs":"Mercer Island High School","note":null},
+{"elem_code":5447,"elem":"Northwood Elementary School","ms_code":3219,"ms":"Islander Middle School","hs_code":3029,"hs":"Mercer Island High School","note":null},
+{"elem_code":3433,"elem":"West Mercer Elementary","ms_code":3219,"ms":"Islander Middle School","hs_code":3029,"hs":"Mercer Island High School","note":null}
+]
+}
