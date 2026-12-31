@@ -284,7 +284,7 @@ th.sc-type{left:auto}
       <th style="width:95px" data-col="enrollment"><span class="tt">Enrollment<span class="tt-box">Total number of students enrolled at the school.<span class="tt-src">Source: OSPI enrollment file, October 1 snapshot.</span></span></span> <i class="sort-icon"></i></th>
       <th style="width:80px" data-col="frpl_pct"><span class="tt">FRPL%<span class="tt-box">Share of students qualifying for Free &amp; Reduced Price Lunch, the standard proxy for low-income enrollment.<span class="tt-src">Source: OSPI enrollment file, October 1 snapshot.</span></span></span> <i class="sort-icon"></i><span class="th-sub">Low income</span></th>
       <th style="width:80px" data-col="hc_pct"><span class="tt">HC%<span class="tt-box">Percent of students enrolled in the Highly Capable (gifted) program. Schools hosting a self-contained HC program like Quest will show higher HC% and this can skew proficiency scores upward.<span class="tt-src">Source: OSPI enrollment file, October 1 snapshot.</span></span></span> <i class="sort-icon"></i><span class="th-sub">Highly Capable</span></th>
-      <th style="width:50px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort. Blank when sorted by name or when the school has no value.</span></span></th>
+      <th style="width:50px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort. Blank when sorted by name, when the school has no value, or when fewer than 80% of expected students took the test.</span></span></th>
     </tr></thead>
     <tbody id="scoreBody"></tbody>
   </table></div><div class="fade-cue" id="scoreTableFade"></div></div>
@@ -303,7 +303,7 @@ th.sc-type{left:auto}
       <th style="width:130px" data-col="math_prof">Math prof% <i class="sort-icon"></i></th>
       <th style="width:80px" data-col="frpl_pct">FRPL% <i class="sort-icon"></i><span class="th-sub">Low income</span></th>
       <th style="width:80px" data-col="hc_pct"><span class="tt">HC%<span class="tt-box">Percent of students enrolled in the Highly Capable (gifted) program. Schools hosting a self-contained HC program like Quest will show higher HC% and this can skew proficiency scores upward.<span class="tt-src">Source: OSPI enrollment file, October 1 snapshot.</span></span></span> <i class="sort-icon"></i><span class="th-sub">Highly Capable</span></th>
-      <th style="width:50px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort. Blank when sorted by name or when the school has no value.</span></span></th>
+      <th style="width:50px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort. Blank when sorted by name, when the school has no value, or when fewer than 80% of expected students took the test.</span></span></th>
     </tr></thead>
     <tbody id="growthBody"></tbody>
   </table></div><div class="fade-cue" id="growthTableFade"></div></div>
@@ -321,7 +321,7 @@ th.sc-type{left:auto}
       <th style="width:128px" data-col="dual_credit_pct"><span class="tt">Dual Credit%<span class="tt-box">Percent of students (grades 9-12) completing at least one dual credit course: AP, IB, Running Start, College in the HS, Cambridge, or CTE dual credit.<span class="tt-src">Source: OSPI SQSS file. High schools only.</span></span></span> <i class="sort-icon"></i><span class="th-sub">AP / IB / Running Start</span></th>
       <th style="width:128px" data-col="grad_4yr"><span class="tt">Grad 4yr%<span class="tt-box">Percent of the adjusted 9th-grade cohort graduating within four years.<span class="tt-src">Source: OSPI Graduation file (P210 via CEDARS), Four-Year cohort.</span></span></span> <i class="sort-icon"></i><span class="th-sub">4-year graduation</span></th>
       <th style="width:80px" data-col="frpl_pct">FRPL% <i class="sort-icon"></i><span class="th-sub">Low income</span></th>
-      <th style="width:50px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort. Blank when sorted by name or when the school has no value.</span></span></th>
+      <th style="width:50px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort. Blank when sorted by name, when the school has no value, or when fewer than 80% of expected students took the test.</span></span></th>
     </tr></thead>
     <tbody id="mileBody"></tbody>
   </table></div><div class="fade-cue" id="mileTableFade"></div></div>
@@ -338,7 +338,7 @@ th.sc-type{left:auto}
       <th style="width:100px" data-col="enrollment"><span class="tt">Enrollment<span class="tt-box">Total number of students enrolled at the school.<span class="tt-src">Source: OSPI enrollment file, October 1 snapshot.</span></span></span> <i class="sort-icon"></i></th>
       <th style="width:80px" data-col="frpl_pct">FRPL% <i class="sort-icon"></i><span class="th-sub">Low income</span></th>
       <th style="width:150px" data-col="ela_prof">ELA prof% <i class="sort-icon"></i></th>
-      <th style="width:50px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort. Blank when sorted by name or when the school has no value.</span></span></th>
+      <th style="width:50px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort. Blank when sorted by name, when the school has no value, or when fewer than 80% of expected students took the test.</span></span></th>
     </tr></thead>
     <tbody id="discBody"></tbody>
   </table></div><div class="fade-cue" id="discTableFade"></div></div>
@@ -358,7 +358,7 @@ th.sc-type{left:auto}
       <th style="width:76px" data-col="ell_pct">ELL% <i class="sort-icon"></i><span class="th-sub">English Learners</span></th>
       <th style="width:78px" data-col="sped_pct">SpEd% <i class="sort-icon"></i><span class="th-sub">Special Education</span></th>
       <th style="width:76px" data-col="hc_pct">HC% <i class="sort-icon"></i><span class="th-sub">Highly Capable</span></th>
-      <th style="width:50px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort. Blank when sorted by name or when the school has no value.</span></span></th>
+      <th style="width:50px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort. Blank when sorted by name, when the school has no value, or when fewer than 80% of expected students took the test.</span></span></th>
     </tr></thead>
     <tbody id="demBody"></tbody>
   </table></div><div class="fade-cue" id="demTableFade"></div></div>
@@ -412,7 +412,7 @@ th.sc-type{left:auto}
       <th style="min-width:190px" data-col="avgProf"><span class="tt" id="chainScoreHeader">ELA prof%<span class="tt-box">Proficiency at each step of the pathway, shown Elem → MS → HS. The arrow compares HS vs. Elem. Sorting ranks by the average proficiency across Elem, MS &amp; HS.<span class="tt-src">Sources: SBA grades 3-8 &amp; 10; WCAS grades 5, 8, 11.</span></span></span> <i class="sort-icon"></i><span class="th-sub">Elem → MS → HS</span></th>
       <th style="min-width:150px" data-col="avgFrpl"><span class="tt">FRPL%<span class="tt-box">Low-income share at each school in the pathway, Elem · MS · HS. Sorting ranks by the average across all three.<span class="tt-src">Source: OSPI enrollment, Oct 1 snapshot.</span></span></span> <i class="sort-icon"></i><span class="th-sub">Elem · MS · HS</span></th>
       <th style="min-width:118px" data-col="grad"><span class="tt">Grad 4yr%<span class="tt-box">Four-year graduation rate at the pathway's high school, the end point of the journey.<span class="tt-src">Source: OSPI Graduation file, Four-Year cohort.</span></span></span> <i class="sort-icon"></i><span class="th-sub">at high school</span></th>
-      <th style="width:54px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort. Blank when sorted by name or when the school has no value.</span></span></th>
+      <th style="width:54px" class="rank-col"><span class="tt">Rank<span class="tt-box">School's position when sorted by the current column. Updates automatically as you sort. Blank when sorted by name, when the school has no value, or when fewer than 80% of expected students took the test.</span></span></th>
     </tr></thead>
     <tbody id="chainBody"></tbody>
   </table></div><div class="fade-cue" id="chainTableFade"></div></div>
@@ -527,12 +527,16 @@ function sgpBar(r,key){const v=r[key];return v==null?NONE:barHtml(Math.round(v),
 function discBar(r){const v=r.disc_rate;return v==null?NONE:barHtml(Math.min(100,Math.round((v/0.05)*100)),v>=0.02?'#E24B4A':v>=0.01?'#EF9F27':'#1D9E75',sign(r,'disc_rate')+pct(v,2)+marks(r,'disc_rate'))}
 function rowsOr(html,tableId){return html||'<tr><td class="empty-row" colspan="'+(document.querySelectorAll('#'+tableId+' th').length-hiddenCols(tableId).length)+'">No published data for this selection</td></tr>'}
 function shortName(n){return n.length>24?n.substring(0,22)+'…':n}
-function rankCell(r,i){return'<td class="rank-cell">'+(typeof r[sortCol]==='number'?i+1:'')+'</td>'}
+// Too few students took the test for the score to be ranked (same rule as the Leaderboard).
+function lowTested(r,key){return!!(r.low_tested&&r.low_tested[key]!=null)}
+let nextRank=1; // reset by sortTable; skipped schools don't use up a number
+function rankCell(r){return'<td class="rank-cell">'+(typeof r[sortCol]==='number'&&!lowTested(r,sortCol)?nextRank++:'')+'</td>'}
 const SUBJECTS={ela:'ELA',math:'Math'};
 function rankSubject(){return document.getElementById('rankBy').value}
 // Sort by the clicked column, or by the tab's default until one is clicked.
 function sortTable(tableId,data,defaultCol,defaultDir){
   if(!sortCol){sortCol=defaultCol;sortDir=defaultDir}
+  nextRank=1;
   document.querySelectorAll('#'+tableId+' th').forEach(th=>{
     th.classList.toggle('asc',th.dataset.col===sortCol&&sortDir===1);
     th.classList.toggle('desc',th.dataset.col===sortCol&&sortDir===-1);
@@ -595,7 +599,7 @@ function setupColumnMenus(){
 function renderScores(){
   const subj=rankSubject(),key=subj+'_prof',label=SUBJECTS[subj];
   let d=sortTable('scoreTable',filtered(),key,-1);
-  const scored=filtered().filter(r=>r[key]!=null);
+  const scored=filtered().filter(r=>r[key]!=null&&!lowTested(r,key));
   const a=avg(filtered(),'ela_prof'),am=avg(filtered(),'math_prof');
   const top=[...scored].sort((x,y)=>y[key]-x[key])[0];
   const bot=[...scored].sort((x,y)=>x[key]-y[key])[0];
@@ -604,7 +608,7 @@ function renderScores(){
     card('Avg Math proficiency',am!=null?(am*100).toFixed(1)+'%':'-',filtered().filter(r=>r.math_prof!=null).length+' with scores')+
     card('Top '+label+' school',top?(top[key]*100).toFixed(0)+'%':'-',top?shortName(top.name):'')+
     card('Lowest '+label+' school',bot?(bot[key]*100).toFixed(0)+'%':'-',bot?shortName(bot.name):'');
-  document.getElementById('scoreBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+bar(r,'ela_prof','#378ADD')+'</td><td>'+bar(r,'math_prof','#1D9E75')+'</td><td>'+bar(r,'sci_prof','#D85A30')+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(r,i)+'</tr>').join(''),'scoreTable');
+  document.getElementById('scoreBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+bar(r,'ela_prof','#378ADD')+'</td><td>'+bar(r,'math_prof','#1D9E75')+'</td><td>'+bar(r,'sci_prof','#D85A30')+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(r)+'</tr>').join(''),'scoreTable');
 }
 function renderGrowth(){
   let d=filtered().filter(r=>r.ela_sgp!=null||r.math_sgp!=null);
@@ -619,11 +623,11 @@ function renderGrowth(){
     card('Avg Math SGP',aM!=null?aM.toFixed(1):'-','50 = typical')+
     card('Top '+label+' growth',top?top[key]:'-',top?shortName(top.name):'')+
     card('High growth, lower prof',stars.length,'SGP≥60, '+label+' prof <75%');
-  document.getElementById('growthBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+sgpBar(r,'ela_sgp')+'</td><td>'+sgpBar(r,'math_sgp')+'</td><td>'+bar(r,'ela_prof','#378ADD')+'</td><td>'+bar(r,'math_prof','#1D9E75')+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(r,i)+'</tr>').join(''),'growthTable');
+  document.getElementById('growthBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+sgpBar(r,'ela_sgp')+'</td><td>'+sgpBar(r,'math_sgp')+'</td><td>'+bar(r,'ela_prof','#378ADD')+'</td><td>'+bar(r,'math_prof','#1D9E75')+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(r)+'</tr>').join(''),'growthTable');
 }
 function renderMilestones(){
   let d=sortTable('mileTable',filtered(),'name',1);
-  document.getElementById('mileBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+bar(r,'kg_ready_pct','#7C5CD6')+'</td><td>'+bar(r,'attendance_pct','#17629e')+'</td><td>'+bar(r,'ninth_on_track_pct','#1D9E75')+'</td><td>'+bar(r,'dual_credit_pct','#D85A30')+'</td><td>'+bar(r,'grad_4yr','#0f6e56')+'</td><td>'+pct(r.frpl_pct)+'</td>'+rankCell(r,i)+'</tr>').join(''),'mileTable');
+  document.getElementById('mileBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+bar(r,'kg_ready_pct','#7C5CD6')+'</td><td>'+bar(r,'attendance_pct','#17629e')+'</td><td>'+bar(r,'ninth_on_track_pct','#1D9E75')+'</td><td>'+bar(r,'dual_credit_pct','#D85A30')+'</td><td>'+bar(r,'grad_4yr','#0f6e56')+'</td><td>'+pct(r.frpl_pct)+'</td>'+rankCell(r)+'</tr>').join(''),'mileTable');
 }
 function renderDiscipline(){
   let d=filtered().filter(r=>r.disc_rate!=null);
@@ -636,11 +640,11 @@ function renderDiscipline(){
     card('Highest rate',top?(top.disc_rate*100).toFixed(2)+'%':'-',top?shortName(top.name):'')+
     card('Under 1%',withD.filter(r=>r.disc_rate<0.01).length,'schools')+
     card('Over 2%',withD.filter(r=>r.disc_rate>=0.02).length,'schools');
-  document.getElementById('discBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+discBar(r)+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+bar(r,'ela_prof','#378ADD')+'</td>'+rankCell(r,i)+'</tr>').join(''),'discTable');
+  document.getElementById('discBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+discBar(r)+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+bar(r,'ela_prof','#378ADD')+'</td>'+rankCell(r)+'</tr>').join(''),'discTable');
 }
 function renderDemographics(){
   let d=sortTable('demTable',filtered(),'frpl_pct',-1);
-  document.getElementById('demBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.asian_pct)+'</td><td>'+pct(r.white_pct)+'</td><td>'+pct(r.hispanic_pct)+'</td><td>'+pct(r.black_pct)+'</td><td>'+pct(r.ell_pct)+'</td><td>'+pct(r.sped_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(r,i)+'</tr>').join(''),'demTable');
+  document.getElementById('demBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.asian_pct)+'</td><td>'+pct(r.white_pct)+'</td><td>'+pct(r.hispanic_pct)+'</td><td>'+pct(r.black_pct)+'</td><td>'+pct(r.ell_pct)+'</td><td>'+pct(r.sped_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(r)+'</tr>').join(''),'demTable');
 }
 
 /* ---------- scatter (pure canvas) ---------- */
@@ -766,7 +770,7 @@ function renderPathways(){
   rows=sortTable('chainTable',rows,'avgProf',-1);
   document.getElementById('chainBody').innerHTML=rowsOr(rows.map((r,i)=>{
     const hl=isHL(r.elem)||isHL(r.ms)||isHL(r.hs);
-    return'<tr class="'+(hl?'highlighted':'')+'"><td title="'+r.fullChain+'">'+r.chain+'</td><td>'+(r.kg==null?'<span style="color:#999">-</span>':pct(r.kg,0))+'</td><td>'+fmtChainScores(r)+'</td><td><span class="mini">'+pct(r.frplE,0)+' · '+pct(r.frplM,0)+' · '+pct(r.frplH,0)+'</span></td><td>'+(r.grad==null?'<span style="color:#999">-</span>':sign(r.gradRec,'grad_4yr')+pct(r.grad)+marks(r.gradRec,'grad_4yr'))+'</td>'+rankCell(r,i)+'</tr>';
+    return'<tr class="'+(hl?'highlighted':'')+'"><td title="'+r.fullChain+'">'+r.chain+'</td><td>'+(r.kg==null?'<span style="color:#999">-</span>':pct(r.kg,0))+'</td><td>'+fmtChainScores(r)+'</td><td><span class="mini">'+pct(r.frplE,0)+' · '+pct(r.frplM,0)+' · '+pct(r.frplH,0)+'</span></td><td>'+(r.grad==null?'<span style="color:#999">-</span>':sign(r.gradRec,'grad_4yr')+pct(r.grad)+marks(r.gradRec,'grad_4yr'))+'</td>'+rankCell(r)+'</tr>';
   }).join(''),'chainTable');
 }
 
@@ -815,7 +819,7 @@ async function renderLeaderboard(){
     s.enrollment>=LB_MIN_ENROLLMENT&&
     !(s.is_alt&&LB_EXCLUDED_CODES.has(s.school_type_code))&&
     s[metric]!=null&&
-    !(s.low_tested&&s.low_tested[metric]!=null) // too few students tested to rank
+    !lowTested(s,metric) // too few students tested to rank
   );
   pool.sort((a,b)=>lowerIsBetter?(a[metric]-b[metric]):(b[metric]-a[metric]));
 

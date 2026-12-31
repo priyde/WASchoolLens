@@ -19,7 +19,7 @@ The **Data year** menu switches between single years and the three-year average,
 
 **Rank by** picks ELA or Math as the subject that orders schools. Each table has a **Columns** menu; Science and Enrollment start hidden in Test scores, and choices are remembered in the browser.
 
-The Leaderboard ranks only the districts listed here, and leaves out test scores with under 80% participation.
+The Leaderboard ranks only the districts listed here. Test scores with under 80% participation are left out of the Leaderboard, and get no rank number or Top/Lowest card in the other tabs.
 
 ---
 
@@ -64,6 +64,22 @@ python3 -m unittest discover tests
 ```
 
 When OSPI publishes a new year, add it to `YEARS` in `config.py`. Discipline has one dataset per year, so add its id to `SOURCES`; 2025-26 discipline was not out on 2026-12-29.
+
+---
+
+## Data notes & methodology
+
+- **Proficiency**: the share of students *tested* who met grade-level standard on the Smarter Balanced Assessment (ELA/Math, grades 3-8 and 10) and WCAS (Science, grades 5, 8 and 11). WA-AIM alternate assessment results are excluded. Versions of this dashboard before December 2026 showed the share of students *expected* to test, so scores can differ, most of all in high school science.
+- **Participation**: scores where fewer than 80% of expected students took the test are marked with a warning sign and are not ranked, because the students who tested may not represent the whole school.
+- **Three-year average**: each year counts equally. A mark such as "2y" means fewer years were available. A metric not yet published for the newest year uses the latest three published years.
+- **Older years**: science before 2017-18 comes from earlier tests (MSP/HSPE and the Biology end-of-course exam), so it should not be compared with later years. Spring 2020 tests were cancelled, and 2020-21 scores are from tests delayed to fall 2021.
+- **SGP**: median Student Growth Percentile, grades 4-8. 1-33 = low growth, 34-66 = typical, 67-99 = high growth.
+- **KG Ready%**: WaKIDS, percent of kindergartners ready in all 6 developmental domains. Reporting the language and literacy domains is optional for districts, which can affect this number.
+- **Attendance%**: SQSS Regular Attendance, percent of students with fewer than 2 absences per month.
+- **Graduation**: Four-Year adjusted cohort rate.
+- **Join key**: sources are joined on `DistrictCode` and `SchoolCode`, not school names. WaKIDS has neither, so it is joined through the organization ids in the enrollment data.
+- **Privacy suppression**: OSPI hides small student groups (N<10) and caps very high or low values. These appear as dashes or as limits (≤ / ≥) in the dashboard.
+- **Feeder chains**: sourced from official district feeder pattern documents and boundary maps. Where an elementary school's boundary is split between two middle or high schools, each path is a separate row with a note. K-12 Pathways always use the current patterns, whichever year is selected.
 
 ---
 
