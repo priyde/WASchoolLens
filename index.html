@@ -165,6 +165,9 @@ th.sc-type{left:auto}
 .controls .ctrl-group.unused{cursor:not-allowed}
 .controls .ctrl-group.unused .ctrl-label{color:#b3b0a8}
 .controls .ctrl-group.unused select,.controls .ctrl-group.unused input{background:#eceae5;color:#aaa79f;border-color:#dedbd3;cursor:not-allowed;opacity:1;-webkit-text-fill-color:#aaa79f}
+/* ----- District column: only with all districts ----- */
+body:not(.all-districts) .dist-col{display:none}
+td.dist-col{color:#6b6b67}
 /* ----- map ----- */
 #schoolMap{height:min(70vh,620px);min-height:380px;border:1px solid #e0ddd5;border-radius:10px;background:#eceae4;position:relative;z-index:0;isolation:isolate;font-family:'Inter',sans-serif}
 #schoolMap .leaflet-tile-pane{filter:saturate(.55) brightness(1.04)}
@@ -223,7 +226,7 @@ th.sc-type{left:auto}
     <select id="districtSel"></select>
   </div>
   <div class="ctrl-group">
-    <div class="ctrl-label tt">School type<span class="tt-box">Filters by the grades a school actually serves. Schools spanning multiple levels (e.g. a 6-12 school) appear under both Middle and High School. Non-standard schools carry a small badge (Choice, Re-engage, Spec Ed, etc.) in the Type column showing their OSPI classification.</span></div>
+    <div class="ctrl-label tt">School type<span class="tt-box">Filters by the grades a school actually serves. Schools spanning multiple levels (e.g. a 6-12 school) appear under both Middle and High School. K-6 schools, where 6th grade is part of elementary school, appear under both Elementary and Middle. Non-standard schools carry a small badge (Choice, Re-engage, Spec Ed, etc.) in the Type column showing their OSPI classification.</span></div>
     <select id="typeFilter">
       <option value="all">All types</option>
       <option value="Elementary">Elementary</option>
@@ -303,6 +306,7 @@ th.sc-type{left:auto}
     <thead><tr>
       <th class="sc-name" data-col="name">School <i class="sort-icon"></i></th>
       <th class="sc-type" data-col="type">Type <i class="sort-icon"></i></th>
+      <th class="dist-col" style="width:135px" data-col="district_short">District <i class="sort-icon"></i></th>
       <th style="width:130px" data-col="ela_prof"><span class="tt">ELA prof%<span class="tt-box">Percent of tested students meeting grade-level standard in English Language Arts.<span class="tt-src">Source: Smarter Balanced Assessment (SBA), grades 3-8 &amp; 10. Excludes WA-AIM alternate assessment.</span></span></span> <i class="sort-icon"></i><span class="th-sub">English Language Arts</span></th>
       <th style="width:130px" data-col="math_prof"><span class="tt">Math prof%<span class="tt-box">Percent of tested students meeting grade-level standard in Math.<span class="tt-src">Source: Smarter Balanced Assessment (SBA), grades 3-8 &amp; 10. Excludes WA-AIM alternate assessment.</span></span></span> <i class="sort-icon"></i></th>
       <th style="width:130px" data-col="sci_prof"><span class="tt">Science prof%<span class="tt-box">Percent of tested students meeting grade-level standard in Science.<span class="tt-src">Source: WCAS, Washington Comprehensive Assessment of Science, grades 5, 8 &amp; 11.</span></span></span> <i class="sort-icon"></i></th>
@@ -322,6 +326,7 @@ th.sc-type{left:auto}
     <thead><tr>
       <th class="sc-name" data-col="name">School <i class="sort-icon"></i></th>
       <th class="sc-type" data-col="type">Type <i class="sort-icon"></i></th>
+      <th class="dist-col" style="width:135px" data-col="district_short">District <i class="sort-icon"></i></th>
       <th style="width:145px" data-col="ela_sgp"><span class="tt">ELA growth (SGP)<span class="tt-box">Median Student Growth Percentile in ELA. Measures how much students grew compared with peers statewide who had similar prior scores. Requires two consecutive years of test data.<span class="tt-src">Source: OSPI Student Growth file (CEDARS). Spring SBA administrations only.</span></span></span> <i class="sort-icon"></i><span class="th-sub">Student Growth Percentile</span></th>
       <th style="width:145px" data-col="math_sgp"><span class="tt">Math growth (SGP)<span class="tt-box">Median Student Growth Percentile in Math, using the same methodology as ELA growth.<span class="tt-src">Source: OSPI Student Growth file (CEDARS).</span></span></span> <i class="sort-icon"></i></th>
       <th style="width:130px" data-col="ela_prof">ELA prof% <i class="sort-icon"></i></th>
@@ -340,6 +345,7 @@ th.sc-type{left:auto}
     <thead><tr>
       <th class="sc-name" data-col="name">School <i class="sort-icon"></i></th>
       <th class="sc-type" data-col="type">Type <i class="sort-icon"></i></th>
+      <th class="dist-col" style="width:135px" data-col="district_short">District <i class="sort-icon"></i></th>
       <th style="width:128px" data-col="kg_ready_pct"><span class="tt">KG Ready%<span class="tt-box">Percent of entering kindergartners ready in all 6 WaKIDS domains: social-emotional, physical, language, cognitive, literacy, and math. Note: reporting the language &amp; literacy domains is optional for districts, which can affect this number.<span class="tt-src">Source: WaKIDS (Washington Kindergarten Inventory of Developing Skills).</span></span></span> <i class="sort-icon"></i><span class="th-sub">Kindergarten readiness</span></th>
       <th style="width:128px" data-col="attendance_pct"><span class="tt">Attendance%<span class="tt-box">Percent of students with fewer than 2 absences per month, OSPI's "Regular Attendance" measure. Both excused and unexcused full-day absences count.<span class="tt-src">Source: OSPI SQSS file (CEDARS attendance records).</span></span></span> <i class="sort-icon"></i><span class="th-sub">Regular attendance</span></th>
       <th style="width:128px" data-col="ninth_on_track_pct"><span class="tt">9th On Track%<span class="tt-box">Percent of first-time 9th graders who earned every credit they attempted. A strong early predictor of on-time graduation.<span class="tt-src">Source: OSPI SQSS file. High schools only.</span></span></span> <i class="sort-icon"></i><span class="th-sub">Freshman credit success</span></th>
@@ -359,6 +365,7 @@ th.sc-type{left:auto}
     <thead><tr>
       <th class="sc-name" data-col="name">School <i class="sort-icon"></i></th>
       <th class="sc-type" data-col="type">Type <i class="sort-icon"></i></th>
+      <th class="dist-col" style="width:135px" data-col="district_short">District <i class="sort-icon"></i></th>
       <th style="width:170px" data-col="disc_rate"><span class="tt">Discipline rate<span class="tt-box">Unique students receiving one or more exclusionary actions (short/long suspension, expulsion, emergency expulsion) divided by all students enrolled during the year. Pre-K excluded.<span class="tt-src">Source: OSPI Discipline file (CEDARS).</span></span></span> <i class="sort-icon"></i><span class="th-sub">Suspensions / expulsions</span></th>
       <th style="width:100px" data-col="enrollment"><span class="tt">Enrollment<span class="tt-box">Total number of students enrolled at the school.<span class="tt-src">Source: OSPI enrollment file, October 1 snapshot.</span></span></span> <i class="sort-icon"></i></th>
       <th style="width:80px" data-col="frpl_pct">FRPL% <i class="sort-icon"></i><span class="th-sub">Low income</span></th>
@@ -374,6 +381,7 @@ th.sc-type{left:auto}
     <thead><tr>
       <th class="sc-name" data-col="name">School <i class="sort-icon"></i></th>
       <th class="sc-type" data-col="type">Type <i class="sort-icon"></i></th>
+      <th class="dist-col" style="width:135px" data-col="district_short">District <i class="sort-icon"></i></th>
       <th style="width:95px" data-col="enrollment"><span class="tt">Enrollment<span class="tt-box">Total number of students enrolled at the school.<span class="tt-src">Source: OSPI enrollment file, October 1 snapshot.</span></span></span> <i class="sort-icon"></i></th>
       <th style="width:76px" data-col="frpl_pct">FRPL% <i class="sort-icon"></i><span class="th-sub">Low income</span></th>
       <th style="width:76px" data-col="asian_pct">Asian% <i class="sort-icon"></i></th>
@@ -390,7 +398,7 @@ th.sc-type{left:auto}
 </div>
 
 <div id="scatter" class="panel">
-  <div class="info-note">Each dot = one school. X = % low income (FRPL). Y = proficiency. The dashed line is the district trend. Schools above it are outperforming their economic demographics. Click a dot for details.</div>
+  <div class="info-note">Each dot = one school. X = % low income (FRPL). Y = proficiency. The dashed line is the trend for the schools shown. Schools above it are outperforming their economic demographics. Click a dot for details.</div>
   <div style="display:flex;gap:12px;margin-bottom:10px;align-items:flex-end;flex-wrap:wrap">
     <div class="ctrl-group">
       <div class="ctrl-label">Y-axis metric</div>
@@ -433,6 +441,7 @@ th.sc-type{left:auto}
   <div class="table-outer"><div class="table-wrap" id="chainTableWrap"><table id="chainTable">
     <thead><tr>
       <th style="min-width:280px" data-col="chain">Pathway (Elem → Middle → High) <i class="sort-icon"></i></th>
+      <th class="dist-col" style="min-width:120px" data-col="district_short">District <i class="sort-icon"></i></th>
       <th style="min-width:118px" data-col="kg"><span class="tt">KG Ready%<span class="tt-box">Kindergarten readiness at the elementary school. % ready in all 6 WaKIDS domains. The starting point of the pathway.<span class="tt-src">Source: WaKIDS.</span></span></span> <i class="sort-icon"></i><span class="th-sub">at elementary</span></th>
       <th style="min-width:190px" data-col="avgProf"><span class="tt" id="chainScoreHeader">ELA prof%<span class="tt-box">Proficiency at each step of the pathway, shown Elem → MS → HS. The arrow compares HS vs. Elem. Sorting ranks by the average proficiency across Elem, MS &amp; HS.<span class="tt-src">Sources: SBA grades 3-8 &amp; 10; WCAS grades 5, 8, 11.</span></span></span> <i class="sort-icon"></i><span class="th-sub">Elem → MS → HS</span></th>
       <th style="min-width:150px" data-col="avgFrpl"><span class="tt">FRPL%<span class="tt-box">Low-income share at each school in the pathway, Elem · MS · HS. Sorting ranks by the average across all three.<span class="tt-src">Source: OSPI enrollment, Oct 1 snapshot.</span></span></span> <i class="sort-icon"></i><span class="th-sub">Elem · MS · HS</span></th>
@@ -444,7 +453,7 @@ th.sc-type{left:auto}
 </div>
 
 <div id="leaderboard" class="panel">
-  <div class="info-note"><strong>Leaderboard</strong>: rankings across the <span class="district-count"></span> districts in WASchoolLens, not the whole state. Pick a metric and a grade level to see who comes out on top, and who has the furthest to go. <em>Test scores where fewer than 80% of expected students took the test are left out. Schools under 100 students, hybrid schools spanning multiple grade bands (K-8, 6-12, K-12), and institutional/special-ed/reengagement programs are excluded so rankings compare like with like. Choice and magnet programs (STEM schools, international schools, skill centers) are included and marked with a badge.</em></div>
+  <div class="info-note"><strong>Leaderboard</strong>: rankings across the <span class="district-count"></span> districts in WASchoolLens, not the whole state. Pick a metric and a grade level to see who comes out on top, and who has the furthest to go. <em>Test scores where fewer than 80% of expected students took the test are left out. Schools under 100 students, hybrid schools spanning multiple grade bands (K-6, K-8, 6-12, K-12), and institutional/special-ed/reengagement programs are excluded so rankings compare like with like. Choice and magnet programs (STEM schools, international schools, skill centers) are included and marked with a badge.</em></div>
   <div style="display:flex;gap:12px;margin-bottom:14px;align-items:flex-end;flex-wrap:wrap">
     <div class="ctrl-group">
       <div class="ctrl-label">Metric</div>
@@ -549,7 +558,7 @@ let sortCol=null,sortDir=1,currentType='all',highlightTerm='',activePanel='score
 
 /* ---------- formatting helpers ---------- */
 function pct(v,dec){if(v==null)return'-';return(v*100).toFixed(dec==null?1:dec)+'%'}
-function typeChip(label){const m={Elementary:'chip-e',Middle:'chip-m',High:'chip-h','K-8':'chip-k8','6-12':'chip-612','K-12':'chip-k'};return'<span class="chip '+(m[label]||'chip-e')+'">'+label+'</span>'}
+function typeChip(label){const m={Elementary:'chip-e',Middle:'chip-m',High:'chip-h','K-6':'chip-k8','K-8':'chip-k8','6-12':'chip-612','K-12':'chip-k'};return'<span class="chip '+(m[label]||'chip-e')+'">'+label+'</span>'}
 const ALT_LABEL={'A':'Choice','5':'Choice-Out','R':'Re-engage','S':'Spec Ed','I':'Institution','V':'Voc/Tech','Z':'Contract','N':'Non-Public','X':'College','C':'College','T':'Tribal','Y':'Tribal','J':'Detention','Q':'Tribal'};
 const ALT_CLASS={'A':'alt-choice','5':'alt-choice','R':'alt-reengage','S':'alt-speced','I':'alt-inst','V':'alt-voctech','Z':'alt-other','N':'alt-other','X':'alt-other','C':'alt-other','T':'alt-other','Y':'alt-other','J':'alt-other','Q':'alt-other'};
 function altBadge(r){
@@ -574,7 +583,11 @@ function barHtml(width,color,label){return'<div class="bar-wrap"><div class="bar
 function bar(r,key,color){const v=r[key];return v==null?NONE:barHtml(Math.round(v*100),color,sign(r,key)+pct(v)+marks(r,key))}
 function sgpBar(r,key){const v=r[key];return v==null?NONE:barHtml(Math.round(v),v>=55?'#1D9E75':v>=45?'#378ADD':'#D85A30',v+marks(r,key))}
 function discBar(r){const v=r.disc_rate;return v==null?NONE:barHtml(Math.min(100,Math.round((v/0.05)*100)),v>=0.02?'#E24B4A':v>=0.01?'#EF9F27':'#1D9E75',sign(r,'disc_rate')+pct(v,2)+marks(r,'disc_rate'))}
-function rowsOr(html,tableId){return html||'<tr><td class="empty-row" colspan="'+(document.querySelectorAll('#'+tableId+' th').length-hiddenCols(tableId).length)+'">No published data for this selection</td></tr>'}
+function allDistricts(){return currentSlug==='all'}
+function distCell(r){return'<td class="dist-col">'+r.district_short+'</td>'}
+// Name for a summary card, with the district when several are shown.
+function cardName(r){return shortName(r.name)+(allDistricts()?' ('+r.district_short+')':'')}
+function rowsOr(html,tableId){return html||'<tr><td class="empty-row" colspan="'+[...document.querySelectorAll('#'+tableId+' th')].filter(th=>getComputedStyle(th).display!=='none').length+'">No published data for this selection</td></tr>'}
 function shortName(n){return n.length>24?n.substring(0,22)+'…':n}
 // Too few students took the test for the score to be ranked (same rule as the Leaderboard).
 function lowTested(r,key){return!!(r.low_tested&&r.low_tested[key]!=null)}
@@ -627,7 +640,7 @@ function setupColumnMenus(){
     menu.addEventListener('toggle',()=>{
       if(!menu.open)return;
       // The first column names the row, so it always stays.
-      list.innerHTML=[...document.querySelectorAll('#'+id+' th[data-col]')].slice(1).map(th=>
+      list.innerHTML=[...document.querySelectorAll('#'+id+' th[data-col]')].slice(1).filter(th=>allDistricts()||!th.classList.contains('dist-col')).map(th=>
         '<label><input type="checkbox" value="'+th.dataset.col+'"'+(hiddenCols(id).includes(th.dataset.col)?'':' checked')+'>'+columnLabel(th)+'</label>').join('');
     });
     list.addEventListener('change',()=>{
@@ -655,9 +668,9 @@ function renderScores(){
   document.getElementById('scoreCards').innerHTML=
     card('Avg ELA proficiency',a!=null?(a*100).toFixed(1)+'%':'-',filtered().length+' schools')+
     card('Avg Math proficiency',am!=null?(am*100).toFixed(1)+'%':'-',filtered().filter(r=>r.math_prof!=null).length+' with scores')+
-    card('Top '+label+' school',top?(top[key]*100).toFixed(0)+'%':'-',top?shortName(top.name):'')+
-    card('Lowest '+label+' school',bot?(bot[key]*100).toFixed(0)+'%':'-',bot?shortName(bot.name):'');
-  document.getElementById('scoreBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+mapPin(r)+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+bar(r,'ela_prof','#378ADD')+'</td><td>'+bar(r,'math_prof','#1D9E75')+'</td><td>'+bar(r,'sci_prof','#D85A30')+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(r)+'</tr>').join(''),'scoreTable');
+    card('Top '+label+' school',top?(top[key]*100).toFixed(0)+'%':'-',top?cardName(top):'')+
+    card('Lowest '+label+' school',bot?(bot[key]*100).toFixed(0)+'%':'-',bot?cardName(bot):'');
+  document.getElementById('scoreBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+mapPin(r)+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td>'+distCell(r)+'<td>'+bar(r,'ela_prof','#378ADD')+'</td><td>'+bar(r,'math_prof','#1D9E75')+'</td><td>'+bar(r,'sci_prof','#D85A30')+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(r)+'</tr>').join(''),'scoreTable');
 }
 function renderGrowth(){
   let d=filtered().filter(r=>r.ela_sgp!=null||r.math_sgp!=null);
@@ -670,13 +683,13 @@ function renderGrowth(){
   document.getElementById('growthCards').innerHTML=
     card('Avg ELA SGP',aE!=null?aE.toFixed(1):'-','50 = typical')+
     card('Avg Math SGP',aM!=null?aM.toFixed(1):'-','50 = typical')+
-    card('Top '+label+' growth',top?top[key]:'-',top?shortName(top.name):'')+
+    card('Top '+label+' growth',top?top[key]:'-',top?cardName(top):'')+
     card('High growth, lower prof',stars.length,'SGP≥60, '+label+' prof <75%');
-  document.getElementById('growthBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+mapPin(r)+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+sgpBar(r,'ela_sgp')+'</td><td>'+sgpBar(r,'math_sgp')+'</td><td>'+bar(r,'ela_prof','#378ADD')+'</td><td>'+bar(r,'math_prof','#1D9E75')+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(r)+'</tr>').join(''),'growthTable');
+  document.getElementById('growthBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+mapPin(r)+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td>'+distCell(r)+'<td>'+sgpBar(r,'ela_sgp')+'</td><td>'+sgpBar(r,'math_sgp')+'</td><td>'+bar(r,'ela_prof','#378ADD')+'</td><td>'+bar(r,'math_prof','#1D9E75')+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(r)+'</tr>').join(''),'growthTable');
 }
 function renderMilestones(){
   let d=sortTable('mileTable',filtered(),'name',1);
-  document.getElementById('mileBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+mapPin(r)+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+bar(r,'kg_ready_pct','#7C5CD6')+'</td><td>'+bar(r,'attendance_pct','#17629e')+'</td><td>'+bar(r,'ninth_on_track_pct','#1D9E75')+'</td><td>'+bar(r,'dual_credit_pct','#D85A30')+'</td><td>'+bar(r,'grad_4yr','#0f6e56')+'</td><td>'+pct(r.frpl_pct)+'</td>'+rankCell(r)+'</tr>').join(''),'mileTable');
+  document.getElementById('mileBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+mapPin(r)+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td>'+distCell(r)+'<td>'+bar(r,'kg_ready_pct','#7C5CD6')+'</td><td>'+bar(r,'attendance_pct','#17629e')+'</td><td>'+bar(r,'ninth_on_track_pct','#1D9E75')+'</td><td>'+bar(r,'dual_credit_pct','#D85A30')+'</td><td>'+bar(r,'grad_4yr','#0f6e56')+'</td><td>'+pct(r.frpl_pct)+'</td>'+rankCell(r)+'</tr>').join(''),'mileTable');
 }
 function renderDiscipline(){
   let d=filtered().filter(r=>r.disc_rate!=null);
@@ -686,14 +699,14 @@ function renderDiscipline(){
   const top=[...withD].sort((x,y)=>y.disc_rate-x.disc_rate)[0];
   document.getElementById('discCards').innerHTML=
     card('Avg discipline rate',a!=null?(a*100).toFixed(2)+'%':'-',withD.length+' schools')+
-    card('Highest rate',top?(top.disc_rate*100).toFixed(2)+'%':'-',top?shortName(top.name):'')+
+    card('Highest rate',top?(top.disc_rate*100).toFixed(2)+'%':'-',top?cardName(top):'')+
     card('Under 1%',withD.filter(r=>r.disc_rate<0.01).length,'schools')+
     card('Over 2%',withD.filter(r=>r.disc_rate>=0.02).length,'schools');
-  document.getElementById('discBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+mapPin(r)+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+discBar(r)+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+bar(r,'ela_prof','#378ADD')+'</td>'+rankCell(r)+'</tr>').join(''),'discTable');
+  document.getElementById('discBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+mapPin(r)+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td>'+distCell(r)+'<td>'+discBar(r)+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+bar(r,'ela_prof','#378ADD')+'</td>'+rankCell(r)+'</tr>').join(''),'discTable');
 }
 function renderDemographics(){
   let d=sortTable('demTable',filtered(),'frpl_pct',-1);
-  document.getElementById('demBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+mapPin(r)+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td><td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.asian_pct)+'</td><td>'+pct(r.white_pct)+'</td><td>'+pct(r.hispanic_pct)+'</td><td>'+pct(r.black_pct)+'</td><td>'+pct(r.ell_pct)+'</td><td>'+pct(r.sped_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(r)+'</tr>').join(''),'demTable');
+  document.getElementById('demBody').innerHTML=rowsOr(d.map((r,i)=>'<tr class="'+(isHL(r.name)?'highlighted':'')+'"><td class=\"sc-name\" title="'+r.name+'">'+mapPin(r)+r.name+'</td><td class=\"sc-type\">'+typeChip(r.type_label)+altBadge(r)+'</td>'+distCell(r)+'<td>'+r.enrollment+'</td><td>'+pct(r.frpl_pct)+'</td><td>'+pct(r.asian_pct)+'</td><td>'+pct(r.white_pct)+'</td><td>'+pct(r.hispanic_pct)+'</td><td>'+pct(r.black_pct)+'</td><td>'+pct(r.ell_pct)+'</td><td>'+pct(r.sped_pct)+'</td><td>'+pct(r.hc_pct)+'</td>'+rankCell(r)+'</tr>').join(''),'demTable');
 }
 
 /* ---------- scatter (pure canvas) ---------- */
@@ -752,7 +765,7 @@ function renderScatter(){
     if(found){
       const metric=document.getElementById('scatterMetric').value;
       tip.style.display='block';tip.style.left=(found.cx+12)+'px';tip.style.top=(found.cy-10)+'px';
-      tip.innerHTML='<strong>'+found.r.name+'</strong><br>FRPL: '+(found.r.frpl_pct*100).toFixed(1)+'% · Proficiency: '+(found.r[metric]*100).toFixed(1)+'%<br>'+found.r.type_label+' · '+found.r.enrollment+' students';
+      tip.innerHTML='<strong>'+found.r.name+'</strong><br>FRPL: '+(found.r.frpl_pct*100).toFixed(1)+'% · Proficiency: '+(found.r[metric]*100).toFixed(1)+'%<br>'+found.r.type_label+' · '+found.r.enrollment+' students'+(allDistricts()?'<br>'+found.r.district_name:'');
       this.style.cursor='pointer';
     }else{tip.style.display='none';this.style.cursor='crosshair'}
   });
@@ -764,7 +777,7 @@ function renderScatter(){
       if(Math.hypot(p.cx-mx,p.cy-my)<10){
         const metric=document.getElementById('scatterMetric').value;
         const mname={ela_prof:'ELA',math_prof:'Math',sci_prof:'Science'}[metric];
-        document.getElementById('scatterInfo').innerHTML='<strong>'+p.r.name+'</strong> - FRPL '+(p.r.frpl_pct*100).toFixed(1)+'% | '+mname+' '+(p.r[metric]*100).toFixed(1)+'% | '+p.r.enrollment+' students | '+p.r.type_label;
+        document.getElementById('scatterInfo').innerHTML='<strong>'+p.r.name+'</strong> - FRPL '+(p.r.frpl_pct*100).toFixed(1)+'% | '+mname+' '+(p.r[metric]*100).toFixed(1)+'% | '+p.r.enrollment+' students | '+p.r.type_label+(allDistricts()?' | '+p.r.district_name:'');
         return;
       }
     }
@@ -790,7 +803,7 @@ function chainRows(){
       return{
         chain:shortSN(c.elem)+' → '+shortSN(c.ms)+' → '+shortSN(c.hs),
         fullChain:c.elem+' → '+c.ms+' → '+c.hs,
-        elem:c.elem,ms:c.ms,hs:c.hs,
+        elem:c.elem,ms:c.ms,hs:c.hs,district_short:c.district_short,
         kg:e.kg_ready_pct??null,
         eV:e[key]??null,mV:m[key]??null,hV:h[key]??null,
         steps:[e,m,h],key,gradRec:h,
@@ -819,7 +832,7 @@ function renderPathways(){
   rows=sortTable('chainTable',rows,'avgProf',-1);
   document.getElementById('chainBody').innerHTML=rowsOr(rows.map((r,i)=>{
     const hl=isHL(r.elem)||isHL(r.ms)||isHL(r.hs);
-    return'<tr class="'+(hl?'highlighted':'')+'"><td title="'+r.fullChain+'">'+r.chain+'</td><td>'+(r.kg==null?'<span style="color:#999">-</span>':pct(r.kg,0))+'</td><td>'+fmtChainScores(r)+'</td><td><span class="mini">'+pct(r.frplE,0)+' · '+pct(r.frplM,0)+' · '+pct(r.frplH,0)+'</span></td><td>'+(r.grad==null?'<span style="color:#999">-</span>':sign(r.gradRec,'grad_4yr')+pct(r.grad)+marks(r.gradRec,'grad_4yr'))+'</td>'+rankCell(r)+'</tr>';
+    return'<tr class="'+(hl?'highlighted':'')+'"><td title="'+r.fullChain+'">'+r.chain+'</td>'+distCell(r)+'<td>'+(r.kg==null?'<span style="color:#999">-</span>':pct(r.kg,0))+'</td><td>'+fmtChainScores(r)+'</td><td><span class="mini">'+pct(r.frplE,0)+' · '+pct(r.frplM,0)+' · '+pct(r.frplH,0)+'</span></td><td>'+(r.grad==null?'<span style="color:#999">-</span>':sign(r.gradRec,'grad_4yr')+pct(r.grad)+marks(r.gradRec,'grad_4yr'))+'</td>'+rankCell(r)+'</tr>';
   }).join(''),'chainTable');
 }
 
@@ -827,11 +840,16 @@ function renderPathways(){
 const LB_MIN_ENROLLMENT=100;
 const ALL_SCHOOLS={}; // per data year: promise of every district's schools, loaded lazily
 
+// One district's schools and pathways, each labeled with its district.
+async function loadDistrict(year,d){
+  const payload=await fetchJson('data/'+year+'/'+d.slug+'.json');
+  const label={district_name:d.district,district_short:d.district.replace(/ School District$/,'').replace(/ Public Schools$/,'')};
+  return{schools:payload.schools.map(s=>Object.assign(s,label)),chains:payload.feeder_chains.map(c=>Object.assign(c,label))};
+}
 function loadAllSchools(year){
   if(!ALL_SCHOOLS[year]){
     ALL_SCHOOLS[year]=Promise.all(INDEX.districts.map(async d=>{
-      const payload=await fetchJson('data/'+year+'/'+d.slug+'.json');
-      return payload.schools.map(s=>Object.assign({},s,{district_name:payload.district}));
+      return(await loadDistrict(year,d)).schools;
     })).then(lists=>lists.flat());
     ALL_SCHOOLS[year].catch(()=>{delete ALL_SCHOOLS[year]});
   }
@@ -926,7 +944,7 @@ function mapColor(r,metric){
 }
 function mapLegend(metric){
   const item=(color,label)=>'<span><i style="background:'+color+'"></i>'+label+'</span>';
-  if(metric==='type')return Object.entries(TYPE_COLORS).map(([t,c])=>item(c,t)).join('')+item('#7C5CD6','Several levels (K-8, 6-12, K-12)');
+  if(metric==='type')return Object.entries(TYPE_COLORS).map(([t,c])=>item(c,t)).join('')+item('#7C5CD6','Several levels (K-6, K-8, 6-12, K-12)');
   const bands=MAP_BANDS[metric],show=v=>metric.endsWith('_sgp')?v:+(v*100).toFixed(1)+'%';
   const labels=['Under '+show(bands[0]),...bands.slice(1).map((b,i)=>show(bands[i])+' to '+show(b)),show(bands[3])+' or more'];
   const colors=metric==='disc_rate'?[...MAP_COLORS].reverse():MAP_COLORS;
@@ -942,7 +960,6 @@ function mapPopup(r){
     '<a class="mp-link" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination='+lat+','+lon+'">Directions ↗</a>';
 }
 
-let searchPool=null; // schools the search box offers on the map
 let MAP=null,mapLayer=null,mapDots=[],mapView='',mapFocus=null,mapRun=0;
 function createMap(){
   document.getElementById('mapMsg').remove();
@@ -972,32 +989,29 @@ function placeDots(){
 }
 function mapNote(text){const el=document.getElementById('mapMsg');if(el)el.textContent=text;else document.getElementById('mapCount').textContent=text}
 async function renderMap(){
-  const run=++mapRun,year=currentYear,slug=currentSlug,all=mapAll;
+  const run=++mapRun,slug=currentSlug,schools=DATA;
   const metric=document.getElementById('mapMetric').value;
   const mapSel=document.getElementById('mapMetric');
   document.getElementById('mapLegend').innerHTML='<strong>Dot color: '+mapSel.options[mapSel.selectedIndex].text+'</strong>'+mapLegend(metric);
-  let schools;
   try{
-    [,schools]=await Promise.all([loadLeaflet(),all?loadAllSchools(year):DATA]);
+    await loadLeaflet();
   }catch(err){
     console.error(err);
     if(run===mapRun)mapNote('The map couldn\'t load. Check your connection, then open this tab again.');
     return;
   }
   if(run!==mapRun||activePanel!=='map')return; // something else was picked while loading
-  searchPool=schools;
   if(!MAP)createMap();
   MAP.invalidateSize();
-  const district=INDEX.districts.find(d=>d.slug===slug).district;
   const wanted=schools.filter(r=>currentType==='all'||(r.types&&r.types.includes(currentType)));
   const shown=wanted.filter(r=>LOCATIONS[r.school_code]);
   mapLayer.clearLayers();
   mapDots=shown.map(r=>{
-    const rec=r.district_name?r:Object.assign({district_name:district},r),hl=isHL(r.name);
+    const hl=isHL(r.name);
     const at=L.latLng(LOCATIONS[r.school_code][0],LOCATIONS[r.school_code][1]);
     const dot=L.circleMarker(at,{radius:hl?11:shown.length>150?6:8,color:hl?'#111':'#fff',weight:hl?3:1.5,fillColor:mapColor(r,metric),fillOpacity:.95});
     const value=metric==='type'||r[metric]==null?'':': '+(metric.endsWith('_sgp')?r[metric]:sign(r,metric)+pct(r[metric]))+(lowTested(r,metric)?' ⚠':'');
-    dot.bindTooltip(r.name+value,{direction:'top',offset:[0,-8]}).bindPopup(()=>mapPopup(rec),{maxWidth:280});
+    dot.bindTooltip(r.name+value,{direction:'top',offset:[0,-8]}).bindPopup(()=>mapPopup(r),{maxWidth:280});
     return{code:r.school_code,name:r.name,at,dot,hl};
   });
   // Highlighted schools are drawn last so they stay on top.
@@ -1007,7 +1021,7 @@ async function renderMap(){
   document.getElementById('mapCount').textContent=(shown.length||!wanted.length?shown.length+' school'+(shown.length===1?'':'s')+' shown.':'')+
     (missing.length?' No location available for '+(missing.length>4?missing.length+' schools':missing.map(r=>r.name).join(', '))+'.':'');
   // Move the map only when the set of schools changes, not when the color or year does.
-  const view=[all||slug,currentType].join();
+  const view=[slug,currentType].join();
   if(mapDots.length&&(view!==mapView||!MAP._loaded))MAP.fitBounds(L.latLngBounds(mapDots.map(d=>d.at)),{padding:[28,28],maxZoom:14,animate:false});
   else if(!MAP._loaded)MAP.setView([47.68,-122.2],10);
   if(mapDots.length)mapView=view;
@@ -1021,7 +1035,6 @@ document.addEventListener('click',e=>{
   const pin=e.target.closest('.pin');
   if(!pin)return;
   mapFocus=+pin.dataset.code;
-  mapAll=false;
   document.querySelector('.tab[data-panel="map"]').click();
   document.querySelector('.tabs').scrollIntoView({block:'start'});
 });
@@ -1064,7 +1077,6 @@ const TAB_MENUS={
   leaderboard:['yearSel'],
   map:['districtSel','typeFilter','searchBox','yearSel'],
 };
-let mapAll=false; // the map was last showing every district
 function showTabControls(){
   TAB_MENUS.scores.forEach(id=>{
     const el=document.getElementById(id),used=TAB_MENUS[activePanel].includes(id),group=el.closest('.controls > .ctrl-group');
@@ -1073,11 +1085,6 @@ function showTabControls(){
     group.classList.toggle('unused',!used);
     group.title=used?'':'Not used on this tab';
   });
-  // "All districts" is offered only on the map; every other tab shows one district.
-  const sel=document.getElementById('districtSel'),every=sel.querySelector('option[value="all"]');
-  if(activePanel==='map'&&!every)sel.insertAdjacentHTML('afterbegin','<option value="all">All '+INDEX.districts.length+' districts</option>');
-  if(activePanel==='map')sel.value=mapAll?'all':currentSlug;
-  else if(every){every.remove();sel.value=currentSlug}
 }
 document.getElementById('scatterMetric').addEventListener('change',renderScatter);
 document.getElementById('chainMetric').addEventListener('change',renderPathways);
@@ -1126,10 +1133,13 @@ function renderYearNote(){
 }
 let loadId=0,currentSlug='';
 async function loadData(){
-  const id=++loadId,picked=document.getElementById('districtSel').value,slug=picked==='all'?currentSlug:picked,year=document.getElementById('yearSel').value;
-  const payload=await fetchJson('data/'+year+'/'+slug+'.json');
+  const id=++loadId,slug=document.getElementById('districtSel').value,year=document.getElementById('yearSel').value;
+  const loaded=await Promise.all(INDEX.districts.filter(d=>slug==='all'||d.slug===slug).map(d=>loadDistrict(year,d)));
   if(id!==loadId)return; // a newer selection is loading
-  currentYear=year;currentSlug=slug;if(picked!=='all'&&!mapAll)document.getElementById('districtSel').value=slug;DATA=payload.schools;CHAINS=payload.feeder_chains;
+  currentYear=year;currentSlug=slug;
+  DATA=loaded.flatMap(d=>d.schools);CHAINS=loaded.flatMap(d=>d.chains);
+  document.body.classList.toggle('all-districts',allDistricts());
+  if(!allDistricts()&&sortCol==='district_short')sortCol=null; // that column is hidden now
   document.getElementById('footerYear').textContent=yearLabel();
   document.getElementById('subbar').textContent=
     INDEX.districts.length+' Washington school districts · '+INDEX.districts.reduce((s,d)=>s+d.school_counts[year],0)+' schools · '+yearLabel()+' · Data: OSPI Washington State Report Card (data.wa.gov)';
@@ -1164,12 +1174,13 @@ async function init(){
     document.getElementById('waMapTip').innerHTML=
       'Currently mapped: '+nameList+'.<span class="tt-src">Pick one from the dropdown below.</span>';
     const sel=document.getElementById('districtSel'),yearSel=document.getElementById('yearSel');
-    sel.innerHTML=INDEX.districts.map(d=>'<option value="'+d.slug+'">'+d.district+'</option>').join('');
+    sel.innerHTML='<option value="all">All '+INDEX.districts.length+' districts</option>'+INDEX.districts.map(d=>'<option value="'+d.slug+'">'+d.district+'</option>').join('');
+    sel.value=INDEX.districts[0].slug; // start with one district, which loads faster
     yearSel.innerHTML='<option value="'+INDEX.average.id+'">3-year average ('+span(INDEX.average.years)+')</option>'+
       INDEX.years.map(y=>'<option value="'+y.id+'">'+y.id+'</option>').join('');
     // Browsers may restore old form values on reload; always start from the average.
     yearSel.value=INDEX.average.id;
-    sel.addEventListener('change',()=>{mapAll=sel.value==='all';onSelect()});
+    sel.addEventListener('change',onSelect);
     yearSel.addEventListener('change',onSelect);
     await loadData();
     showTabControls();
@@ -1237,24 +1248,32 @@ function initAutocomplete(){
 
   function escRe(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
 
+  // Highlight the picked school and bring it into view.
+  function pick(item){
+    input.value=highlightTerm=item.dataset.name;
+    list.style.display='none';
+    if(activePanel==='map')mapFocus=+item.dataset.code;
+    RENDERS[activePanel]();
+    const rows=[...document.querySelectorAll('.panel.active tr.highlighted')];
+    const row=rows.find(r=>r.querySelector('.pin[data-code="'+item.dataset.code+'"]'))||rows[0];
+    if(row)row.scrollIntoView({block:'center',behavior:'smooth'});
+  }
+
   function showList(val){
     if(!val||val.length<1){list.style.display='none';return}
     const lower=val.toLowerCase();
-    const matches=(activePanel==='map'&&searchPool||DATA).filter(s=>s.name.toLowerCase().includes(lower)).slice(0,9);
+    const matches=DATA.filter(s=>s.name.toLowerCase().includes(lower)).slice(0,9);
     if(!matches.length){list.style.display='none';return}
     activeIdx=-1;
     list.innerHTML=matches.map((s,i)=>{
       const hi=s.name.replace(new RegExp('('+escRe(val)+')','gi'),'<mark>$1</mark>');
-      return'<div class="ac-item" data-idx="'+i+'" data-name="'+s.name+'">'+hi+'</div>';
+      return'<div class="ac-item" data-idx="'+i+'" data-name="'+s.name+'" data-code="'+s.school_code+'">'+hi+(allDistricts()?'<span style="color:#8a877f;font-size:11px"> · '+s.district_short+'</span>':'')+'</div>';
     }).join('');
     list.style.display='block';
     list.querySelectorAll('.ac-item').forEach(item=>{
       item.addEventListener('mousedown',e=>{
         e.preventDefault();
-        input.value=item.dataset.name;
-        highlightTerm=item.dataset.name;
-        list.style.display='none';
-        RENDERS[activePanel]();
+        pick(item);
       });
     });
   }
@@ -1272,10 +1291,7 @@ function initAutocomplete(){
     if(e.key==='ArrowDown'){e.preventDefault();activeIdx=Math.min(activeIdx+1,items.length-1);items.forEach((x,i)=>x.classList.toggle('active',i===activeIdx));}
     else if(e.key==='ArrowUp'){e.preventDefault();activeIdx=Math.max(activeIdx-1,0);items.forEach((x,i)=>x.classList.toggle('active',i===activeIdx));}
     else if(e.key==='Enter'&&activeIdx>=0){
-      input.value=items[activeIdx].dataset.name;
-      highlightTerm=input.value;
-      list.style.display='none';
-      RENDERS[activePanel]();
+      pick(items[activeIdx]);
     }
     else if(e.key==='Escape'){list.style.display='none';}
   });

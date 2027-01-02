@@ -56,6 +56,11 @@ BAND_GRADES = {
     "Middle": {"6th grade", "7th grade", "8th grade"},
     "High": {"9th grade", "10th grade", "11th grade", "12th grade"},
 }
+# A level with a smaller share of the school's students than this is ignored. OSPI
+# sometimes lists one or two students outside a school's real grades, which would
+# turn an elementary school into a K-8. In 2024-25 those cases were 0.5% or less,
+# and the smallest real level was 4.4%.
+MIN_BAND_SHARE = 0.02
 
 
 # ── helpers ─────────────────────────────────────────────────────────────────
@@ -93,15 +98,22 @@ def tidy(metric, value):
 
 
 def grade_types(grades, name):
-    """(bands served, display label) from the grades with enrolled students."""
-    bands = [b for b, wanted in BAND_GRADES.items() if grades & wanted]
+    """(bands served, display label) from {grade: number of enrolled students}."""
+    total = sum(grades.values())
+
+    def served(wanted):
+        count = sum(n for grade, n in grades.items() if grade in wanted)
+        return count > 0 and count >= MIN_BAND_SHARE * total
+
+    bands = [b for b, wanted in BAND_GRADES.items() if served(wanted)]
     if not bands:  # everything suppressed: guess from the name
         n = name.lower()
         bands = ["High" if "high" in n else "Middle" if "middle" in n else "Elementary"]
     if len(bands) == 1:
         return bands, bands[0]
     if bands == ["Elementary", "Middle"]:
-        return bands, "K-8"
+        # Some districts keep 6th grade in elementary school.
+        return bands, "K-8" if served({"7th grade", "8th grade"}) else "K-6"
     if bands == ["Middle", "High"]:
         return bands, "6-12"
     return ["Elementary", "Middle", "High"], "K-12"
@@ -135,7 +147,7 @@ def put(records, key, metric, value, cap=None):
 
 
 def read_enrollment(type_names):
-    records, org_ids, grades = {}, {}, defaultdict(set)
+    records, org_ids, grades = {}, {}, defaultdict(dict)
     for row in load("enrollment"):
         key = key_of(row)
         if None in key:
@@ -145,7 +157,7 @@ def read_enrollment(type_names):
             continue
         grade = row["gradelevel"].strip().lower()
         if grade != "all grades":
-            grades[key].add(grade)
+            grades[key][grade] = total
             continue
         if key in records:
             raise SystemExit(f"duplicate enrollment row for {key}")

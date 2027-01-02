@@ -82,6 +82,7 @@ When OSPI publishes a new year, add it to `YEARS` in `config.py`. Discipline has
 - **KG Ready%**: WaKIDS, percent of kindergartners ready in all 6 developmental domains. Reporting the language and literacy domains is optional for districts, which can affect this number.
 - **Attendance%**: SQSS Regular Attendance, percent of students with fewer than 2 absences per month.
 - **Graduation**: Four-Year adjusted cohort rate.
+- **Grade levels**: taken from OSPI enrollment by grade. A level with under 2% of a school's students is ignored, because OSPI sometimes lists one or two students outside a school's real grades. K-6 schools count as both Elementary and Middle in the filters.
 - **Join key**: sources are joined on `DistrictCode` and `SchoolCode`, not school names. WaKIDS has neither, so it is joined through the organization ids in the enrollment data.
 - **Map locations**: OSPI's Washington State Public Schools file (geo.wa.gov), matched on `SchoolCode`. A few positions that OSPI lists inconsistently were checked by hand; see `build_locations.py`. The map uses [Leaflet](https://leafletjs.com) and [OpenStreetMap](https://www.openstreetmap.org/copyright) and does not show attendance boundaries.
 - **Privacy suppression**: OSPI hides small student groups (N<10) and caps very high or low values. These appear as dashes or as limits (≤ / ≥) in the dashboard.
